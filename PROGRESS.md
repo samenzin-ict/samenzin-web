@@ -222,15 +222,12 @@ database stopped, which is the situation in GitHub Actions.
       or Vimeo (cookies, CLAUDE.md rule 4). Uploads go straight from the browser to R2
       (`clientUploads`), since a Vercel function takes 4.5 MB at most. Tested locally
       with a generated video, subtitles and four photos at 360px and 1280px; the editor
-      UI itself was not clicked through.
+      UI itself was not clicked through. The R2 CORS rule was added and uploads of a
+      photo and a video were tested on the Preview on 2026-11-18 before the merge.
 
 ## Next up
 
-0. **Before the photo/video change reaches production: add the CORS rule to the R2
-   bucket** (docs/environments.md, "CORS: required for uploads"). With `clientUploads`
-   on, every upload in Preview and Production fails without it, small images too.
-   Then try one photo and one video upload on the Preview.
-0b. **Before recurring gifts go live in production:** SMTP must work there (the monthly
+0. **Before recurring gifts go live in production:** SMTP must work there (the monthly
    tab stays in its "binnenkort" state until `SMTP_HOST` is set). Done on 2026-11-04:
    the processing register (`docs/verwerkingsregister.md`, entries 4 and 5); the
    privacyverklaring, now version 1.3 with the mandate text in 3.3 and 3.4 (edited in
