@@ -486,6 +486,48 @@ rather than a prefix.
 Without `R2_PUBLIC_URL` the files are still served, but through the application,
 which costs a function invocation per image.
 
+### CORS: required for uploads
+
+The admin panel uploads straight from the browser to the bucket
+(`clientUploads` in `src/payload.config.ts`), because a Vercel function accepts
+at most 4.5 MB and a video, or a large phone photo, is more. The browser only
+does that when the bucket allows it. Without this rule **every upload fails**
+in the deployed environments, small images included.
+
+Cloudflare → R2 → `samenzin-media` → Settings → CORS policy → Add CORS policy,
+and paste:
+
+```json
+[
+  {
+    "AllowedOrigins": [
+      "https://www.samenzin.org",
+      "https://samenzin.org",
+      "https://*.vercel.app",
+      "http://localhost:3000"
+    ],
+    "AllowedMethods": ["GET", "HEAD", "PUT"],
+    "AllowedHeaders": ["*"],
+    "ExposeHeaders": ["ETag"],
+    "MaxAgeSeconds": 3600
+  }
+]
+```
+
+- `PUT` is the upload. The URL it goes to is signed by the application for
+  that one file and expires, so allowing the origin is not what grants the
+  right to write.
+- `GET` and `HEAD` are for subtitles: a `<track>` file from another origin
+  only loads with CORS, so a video with captions needs them.
+- `ETag` is exposed because files of 64 MB or more go up in parts, and the
+  browser needs each part's ETag to finish.
+- If Cloudflare refuses the `*.vercel.app` pattern, list the preview's own
+  address instead, or `"*"`; the signature still guards the writes.
+
+Add a lifecycle rule as well (Settings → Object lifecycle rules): abort
+incomplete multipart uploads after 7 days. An upload abandoned halfway
+otherwise leaves its parts in the bucket.
+
 ## Filling a new environment for the first time
 
 A fresh Neon branch is empty. The deployment then shows the layout with nothing

@@ -163,6 +163,12 @@ export const nl = {
   articlesBy: 'Door',
   articlesTopics: 'Onderwerpen',
 
+  // Photos and videos inside a text (src/components/RichTextContent.tsx)
+  richTextVideoFallback: 'Uw browser kan deze video niet afspelen. U kunt de video downloaden.',
+  richTextCaptionsLabel: 'Nederlands',
+  richTextGalleryLabel: "Fotoreeks",
+  richTextOpenPhoto: 'Foto op volle grootte openen',
+
   // Agenda (ROADMAP 2.4)
   eventsTitle: 'Agenda',
   eventsIntro: 'Overzicht van onze activiteiten en evenementen',

@@ -426,7 +426,7 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Afbeeldingen en documenten voor de website.
+ * Afbeeldingen, video's en documenten voor de website. Een video uploadt u als MP4, liefst kleiner dan 100 MB: een video van een telefoon kunt u vóór het uploaden verkleinen of exporteren als MP4 in 1080p. Een .mov-bestand van een iPhone werkt niet in elke browser.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
@@ -434,13 +434,17 @@ export interface Page {
 export interface Media {
   id: number;
   /**
-   * Beschrijf wat er op de afbeelding te zien is, voor bezoekers die de afbeelding niet kunnen zien. Bij een document: waar het document over gaat.
+   * Beschrijf wat er op de afbeelding te zien is, voor bezoekers die de afbeelding niet kunnen zien. Bij een video: waar de video over gaat. Bij een document of ondertitelbestand: waar het over gaat.
    */
   alt: string;
   /**
    * Optioneel. Wordt zichtbaar onder de afbeelding getoond.
    */
   caption?: string | null;
+  /**
+   * Wordt er in de video gesproken, upload dan ook een ondertitelbestand (.vtt) en kies het hier. Dan kunnen doven en slechthorenden de video volgen.
+   */
+  captions?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -634,6 +638,9 @@ export interface Article {
    */
   excerpt?: string | null;
   image?: (number | null) | Media;
+  /**
+   * Een foto of video zet u in de tekst met "+" of "/" en dan "Upload". Meerdere foto's naast elkaar: "/" en dan "Fotoreeks".
+   */
   body?: {
     root: {
       type: string;
@@ -1731,6 +1738,7 @@ export interface CoursesSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
+  captions?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2592,6 +2600,19 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryBlock".
+ */
+export interface GalleryBlock {
+  /**
+   * Kies twee of meer foto's. Ze worden in een raster getoond, in de volgorde waarin u ze kiest. Het bijschrift van een foto staat eronder.
+   */
+  images: (number | Media)[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gallery';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

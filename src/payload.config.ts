@@ -223,6 +223,14 @@ export default buildConfig({
     s3Storage({
       enabled: r2Enabled,
       bucket: process.env.R2_BUCKET ?? '',
+      /*
+       * The browser puts the file in the bucket itself, with a short-lived
+       * signed URL from this application, instead of sending it through a
+       * function. A Vercel function takes at most 4.5 MB, which a phone photo
+       * can exceed and a video always does. Needs the CORS rule on the bucket
+       * described in docs/environments.md, or every upload fails.
+       */
+      clientUploads: true,
       collections: {
         media: r2PublicUrl
           ? {

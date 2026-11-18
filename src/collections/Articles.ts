@@ -1,6 +1,8 @@
+import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import type { CollectionConfig } from 'payload'
 
 import { isAdminOrEditor, isEditorOfCommission, isPublishedOrOwnCommission } from '@/access'
+import { Gallery } from '@/blocks'
 import { commissionField } from '@/fields/commissions'
 import { formatSlug } from '@/fields/slug'
 import { articlePath, type ArticleSection } from '@/lib/article-sections'
@@ -173,10 +175,23 @@ export const Articles: CollectionConfig = {
       label: 'Afbeelding',
     },
     {
+      /*
+       * The default editor plus one block. Photos and videos go in through the
+       * editor's own Upload (one at a time, where the cursor is); a set of
+       * photos goes in as a Fotoreeks. Both are rendered by
+       * src/components/RichTextContent.tsx.
+       */
       name: 'body',
       type: 'richText',
       localized: true,
       label: 'Tekst',
+      editor: lexicalEditor({
+        features: ({ defaultFeatures }) => [...defaultFeatures, BlocksFeature({ blocks: [Gallery] })],
+      }),
+      admin: {
+        description:
+          'Een foto of video zet u in de tekst met "+" of "/" en dan "Upload". Meerdere foto\'s naast elkaar: "/" en dan "Fotoreeks".',
+      },
     },
     {
       /*

@@ -214,9 +214,23 @@ database stopped, which is the situation in GitHub Actions.
     old green, it needs replacing in the CMS. `scripts/demo-assets/` is also still in the
     old palette; that only affects `pnpm seed`.
 
+- [x] **Photos, photo series and video inside a bericht** (2026-11-18), asked for by an
+      editor for a camp report. In the body of Nieuws & artikelen: a photo or video through
+      the editor's Upload, several photos as a "Fotoreeks" block (grid, each opens at full
+      size). Media now takes MP4, WebM and WebVTT; a video can have a subtitle file
+      (`captions`, WCAG 1.2.2). Self-hosted on R2 and played by the browser, not YouTube
+      or Vimeo (cookies, CLAUDE.md rule 4). Uploads go straight from the browser to R2
+      (`clientUploads`), since a Vercel function takes 4.5 MB at most. Tested locally
+      with a generated video, subtitles and four photos at 360px and 1280px; the editor
+      UI itself was not clicked through.
+
 ## Next up
 
-0. **Before recurring gifts go live in production:** SMTP must work there (the monthly
+0. **Before the photo/video change reaches production: add the CORS rule to the R2
+   bucket** (docs/environments.md, "CORS: required for uploads"). With `clientUploads`
+   on, every upload in Preview and Production fails without it, small images too.
+   Then try one photo and one video upload on the Preview.
+0b. **Before recurring gifts go live in production:** SMTP must work there (the monthly
    tab stays in its "binnenkort" state until `SMTP_HOST` is set). Done on 2026-11-04:
    the processing register (`docs/verwerkingsregister.md`, entries 4 and 5); the
    privacyverklaring, now version 1.3 with the mandate text in 3.3 and 3.4 (edited in
