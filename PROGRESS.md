@@ -214,13 +214,27 @@ database stopped, which is the situation in GitHub Actions.
     old green, it needs replacing in the CMS. `scripts/demo-assets/` is also still in the
     old palette; that only affects `pnpm seed`.
 
+- [x] **Photos, photo series and video inside a bericht** (2026-11-18), asked for by an
+      editor for a camp report. In the body of Nieuws & artikelen: a photo or video through
+      the editor's Upload, several photos as a "Fotoreeks" block (grid, each opens at full
+      size). Media now takes MP4, WebM and WebVTT; a video can have a subtitle file
+      (`captions`, WCAG 1.2.2). Self-hosted on R2 and played by the browser, not YouTube
+      or Vimeo (cookies, CLAUDE.md rule 4). Uploads go straight from the browser to R2
+      (`clientUploads`), since a Vercel function takes 4.5 MB at most. Tested locally
+      with a generated video, subtitles and four photos at 360px and 1280px; the editor
+      UI itself was not clicked through. The R2 CORS rule was added and uploads of a
+      photo and a video were tested on the Preview on 2026-11-18 before the merge.
+
 ## Next up
 
 0. **Before recurring gifts go live in production:** SMTP must work there (the monthly
-   tab stays in its "binnenkort" state until `SMTP_HOST` is set), add the processing
-   register entry for mandates in `samenzin-ict`, and add the recurring-gift sentence to
-   the privacyverklaring. Have a periodic-gift agreement template ready to post, since
-   the tab promises to send one.
+   tab stays in its "binnenkort" state until `SMTP_HOST` is set). Done on 2026-11-04:
+   the processing register (`docs/verwerkingsregister.md`, entries 4 and 5); the
+   privacyverklaring, now version 1.3 with the mandate text in 3.3 and 3.4 (edited in
+   the Word file, loaded to dev and production with `pnpm load:legal`); and the
+   periodic-gift agreement, a Claude Doc ("Overeenkomst periodieke gift in geld").
+   Before the first periodic gift, the ANBI status must be granted: without it the
+   agreement brings no tax deduction.
 1. **Fill in the SMTP variables in Vercel, then redeploy.** Everything that sends mail is
    built and tested, and nothing is sent until `SMTP_HOST` is set. See `.env.example`; for
    Google Workspace it is `smtp.gmail.com`, port 587, and an app password. Until then an
@@ -277,10 +291,11 @@ cron job at 04:00 UTC and by `pnpm prune:expired`.
 |---|---|---|
 | Contact messages | handled, then at most 1 year, deleted automatically | `deleteAfter` on arrival |
 | Volunteer applications | — | 6 months from arrival |
-| Membership applications | — | 6 months; an approved one is kept |
+| Event registrations | "tot 1 jaar na de activiteit" (3.9) | deleted 12 months after the event ends, or starts if it has no end; read from the event, no `deleteAfter`. Course enrolments fall under the portal (3.10) and go with the member |
+| Membership applications | "na 6 maanden"; approved kept as proof (3.5, version 1.4) | 6 months unless approved; an approved one has no `deleteAfter` |
 | Members | "zolang uw account bestaat en daarna 2 jaar" | 2 years from `status: beeindigd`; deleting takes their hours, tasks, enrolments and registrations |
 | Donations | 7 years, a legal obligation | the donor's name and e-mail come off after the fiscal period; the amount, date and Mollie reference stay |
-| Recurring gifts (mandates) | **not yet in the privacyverklaring** | name and e-mail come off 14 months after the gift ends (unauthorised-debit claims run 13 months); Mollie's ids and the amounts stay. No IBAN is stored here |
+| Recurring gifts (mandates) | "14 maanden na de laatste afschrijving" (3.3, version 1.3) | name and e-mail come off 14 months after the gift ends (unauthorised-debit claims run 13 months); Mollie's ids and the amounts stay. No IBAN is stored here |
 
 Two decisions inside that worth knowing:
 
@@ -352,8 +367,6 @@ Still open:
       callback gets past deployment protection. `MOLLIE_WEBHOOK_URL` remains as an override.
       A live key outside Production, or a test key in Production, is refused and the page
       stays disabled.
-- [ ] **Donations hold personal data** and need a processing register entry in
-      `samenzin-ict`, including how long records are kept.
 - [x] **There is an e-mail adapter, and a member gets their own login.** SMTP through
       nodemailer, chosen over a hosted mail API by the maintainer so that no second
       processor handles members' names and addresses and no processing register entry or
@@ -365,14 +378,6 @@ Still open:
       volunteer who never became a member has no login and therefore nowhere to enter
       hours. Either they are given a membership record, or 3.5 needs a second way in.
       This is a gap in the model, not a bug in the code, and it needs a decision.
-- [ ] **Registered hours are personal data** and belong in the processing register in
-      `samenzin-ict` together with the rest of 3.5, including who may read them
-      (administrators and the vrijwilligers commission) and how long they are kept.
-      Nothing prunes them today.
-- [ ] **Members hold personal data** — name, e-mail, telephone and address — and need a
-      processing register entry in `samenzin-ict`, with a retention tied to the end of the
-      membership. Note that nothing deletes an ended member: `status` goes to `beeindigd`
-      and the record stays until somebody removes it.
 - [ ] **Nobody has logged into Mijn omgeving with a real account yet.** The flow is
       verified end to end against a test member that was created and then deleted; the
       first real member is still a manual step for an administrator.
@@ -387,26 +392,18 @@ Still open:
       `voorbeeld@example.org` and invented project names are publicly visible. Replace
       them before the site is announced, and before the contact form faces the public.
       The seeded privacy statement says in capitals that it is not valid.
+- [x] **The processing register exists**: `docs/verwerkingsregister.md` (2026-11-04),
+      in this repository. Earlier notes put it in a separate `samenzin-ict` repository,
+      which was never created. It covers every collection holding personal data, the
+      outgoing e-mail, the paper periodic-gift agreement and the foundation's work
+      outside the website. Its "Open punten" list what is still loose: approved membership
+      applications have no end date (now stated in privacyverklaring 1.4, but the AVG
+      wants a term), admin accounts have no retention, and the processor agreements
+      need checking. Update it before anything new with personal
+      data goes live.
 - [x] **The privacy statement exists and is published**, with the real text, and the
       footer links to it. See the retention table above for what it promises and what
       enforces each promise.
-- [ ] **The contact form needs a processing register entry** in `samenzin-ict` before it
-      goes live, including how long messages are kept. Deletion is automatic now; the
-      register entry is still missing.
-- [ ] **Volunteer and membership applications need processing register entries too**,
-      before either form faces the public. Both keep records six months, enforced by
-      `pnpm prune:expired` and by the daily cron job, so the deletion itself is handled;
-      the register entries are not. Note the difference to write down:
-      an approved membership application is kept indefinitely, because it is the record
-      that a membership was granted. That needs its own line in the register, with a
-      retention tied to the membership rather than to a date.
-- [ ] **Course enrolments and event registrations need a line in the processing
-      register.** They were administrator-entered and are now created by the member
-      themselves, which changes who the data comes from even though the fields did not
-      change. Both say who went to what, which is personal data.
-- [ ] **Outgoing e-mail belongs in the register too**, including the mail provider as a
-      processor if the foundation's mailbox is hosted. SMTP was chosen partly to avoid a
-      *separate* processor, but whoever hosts the mailbox is still one.
 - [ ] **Contact messages are visible to administrators only.** If a volunteer with the
       editor role is meant to answer them, that needs a deliberate decision, because the
       messages contain personal data.
