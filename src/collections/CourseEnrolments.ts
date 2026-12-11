@@ -85,7 +85,7 @@ export const CourseEnrolments: CollectionConfig = {
        * Confirms an enrolment to the member.
        *
        * Only on create. A coordinator recording progress is not news worth
-       * mailing about, and the member sees it in Mijn omgeving anyway.
+       * mailing about, and the member sees it in Mijn SAMENZIN anyway.
        */
       async ({ doc, operation, req }) => {
         if (operation !== 'create') return

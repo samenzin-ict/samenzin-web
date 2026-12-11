@@ -30,6 +30,7 @@ import * as migration_20261016_220613_article_sections from './20261016_220613_a
 import * as migration_20261021_170000_donation_fund_general from './20261021_170000_donation_fund_general';
 import * as migration_20261103_094150_recurring_donations from './20261103_094150_recurring_donations';
 import * as migration_20261118_210456_media_video_captions from './20261118_210456_media_video_captions';
+import * as migration_20261202_215208_anbi_trade_name_project_link from './20261202_215208_anbi_trade_name_project_link';
 
 export const migrations = [
   {
@@ -190,6 +191,11 @@ export const migrations = [
   {
     up: migration_20261118_210456_media_video_captions.up,
     down: migration_20261118_210456_media_video_captions.down,
-    name: '20261118_210456_media_video_captions'
+    name: '20261118_210456_media_video_captions',
+  },
+  {
+    up: migration_20261202_215208_anbi_trade_name_project_link.up,
+    down: migration_20261202_215208_anbi_trade_name_project_link.down,
+    name: '20261202_215208_anbi_trade_name_project_link'
   },
 ];

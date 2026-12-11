@@ -119,7 +119,7 @@ export default async function CoursePage({ params }: Params) {
               <div>
                 <dt className="text-sm">{messages.coursesPrice}</dt>
                 <dd className="mt-1">
-                  <PriceBadge price={course.price} />
+                  <PriceBadge price={course.price} wording="course" />
                 </dd>
               </div>
             </dl>

@@ -103,6 +103,7 @@ export const nl = {
     'Op deze pagina publiceren wij de gegevens die de Belastingdienst van een algemeen nut beogende instelling verlangt.',
   anbiOrganisationHeading: 'Gegevens van de stichting',
   anbiStatutoryName: 'Statutaire naam',
+  anbiTradeName: 'Gebruikte naam (handelsnaam)',
   anbiKvk: 'KVK-nummer',
   anbiRsin: 'RSIN / fiscaal nummer',
   anbiFoundedOn: 'Opgericht',
@@ -208,9 +209,9 @@ export const nl = {
   eventsCancelError:
     'U kunt zich niet meer afmelden. Neem contact met ons op als dit niet klopt.',
   eventsAttended: 'U was hierbij aanwezig.',
-  eventsRegisterLoginTitle: 'Aanmelden kan als lid',
+  eventsRegisterLoginTitle: 'Aanmelden gaat met een account',
   eventsRegisterLoginBody:
-    'Aanmelden voor een evenement gaat via Mijn omgeving. Log in met uw ledenaccount, of neem contact met ons op als u nog geen account heeft.',
+    'Aanmelden voor een evenement gaat via Mijn SAMENZIN. Log in met uw account, of neem contact met ons op als u nog geen account heeft.',
   eventsRegisterLogin: 'Inloggen',
   eventsBackToOverview: 'Terug naar de agenda',
 
@@ -304,6 +305,10 @@ export const nl = {
   coursesStarts: 'Start',
   coursesStartsRolling: 'Doorlopend',
   coursesPrice: 'Deelname',
+  coursesFree: 'Deelname is kosteloos',
+  coursesContributionPrefix: 'Bijdrage:',
+  coursesContributionSuffix: 'per cursusdeel',
+  coursesContributionPending: 'Bijdrage wordt aangekondigd',
   coursesRegister: 'Aanmelden',
   // Inschrijven voor een cursus, voor leden. ROADMAP 3.4.
   coursesEnrol: 'Inschrijven',
@@ -318,23 +323,23 @@ export const nl = {
     'U kunt zich niet meer uitschrijven. Neem contact met ons op als dit niet klopt.',
   coursesEnrolStarted:
     'U volgt deze cursus al. Uitschrijven kan niet meer; neem contact met ons op als u wilt stoppen.',
-  coursesEnrolLoginTitle: 'Inschrijven kan als lid',
+  coursesEnrolLoginTitle: 'Inschrijven gaat met een account',
   coursesEnrolLoginBody:
-    'Inschrijven voor een cursus gaat via Mijn omgeving. Log in met uw ledenaccount, of neem contact met ons op als u nog geen account heeft.',
+    'Inschrijven voor een cursus gaat via Mijn SAMENZIN. Log in met uw account, of neem contact met ons op als u nog geen account heeft.',
   coursesEnrolLogin: 'Inloggen',
   coursesEnrolProgress: 'Uw voortgang',
   coursesBackToOverview: 'Alle cursussen',
 
   // Mijn omgeving (ROADMAP 3.2)
-  portalTitle: 'Mijn omgeving',
+  portalTitle: 'Mijn SAMENZIN',
   portalGreeting: 'Hoi',
   portalNavOverview: 'Overzicht',
   portalNavDetails: 'Mijn gegevens',
   portalLogout: 'Uitloggen',
-  portalMemberSince: 'Lid sinds',
+  portalMemberSince: 'Account sinds',
   portalLoginTitle: 'Inloggen',
   portalLoginIntro:
-    'Log in op Mijn omgeving. Heeft u nog geen inloggegevens? Neem dan contact met ons op.',
+    'Log in op Mijn SAMENZIN. Heeft u nog geen inloggegevens? Neem dan contact met ons op.',
   portalLoginEmailLabel: 'E-mailadres',
   portalLoginPasswordLabel: 'Wachtwoord',
   portalLoginSubmit: 'Inloggen',
@@ -346,9 +351,9 @@ export const nl = {
     'U heeft kort achter elkaar te vaak geprobeerd in te loggen. Wacht een paar minuten en probeer het opnieuw.',
   portalLoginForgot: 'Wachtwoord vergeten?',
   portalLoginNoAccount:
-    'Heeft u nog geen account? Lidmaatschap wordt door het bestuur toegekend. Neem contact met ons op als u denkt dat u wel een account zou moeten hebben.',
+    'Heeft u nog geen account? Accounts worden door de stichting aangemaakt. Neem contact met ons op als u denkt dat u wel een account zou moeten hebben.',
   portalOverviewIntro:
-    'Hier vindt u uw uren, uw lidmaatschap en uw gegevens. In een volgende fase komen hier ook uw taken, cursussen en evenementen bij.',
+    'Hier vindt u uw uren en uw gegevens. In een volgende fase komen hier ook uw taken, cursussen en evenementen bij.',
   portalDetailsTitle: 'Mijn gegevens',
   portalDetailsIntro: 'Controleer uw contactgegevens en pas ze aan als er iets verandert.',
   portalDetailsNameLabel: 'Naam',
@@ -375,7 +380,7 @@ export const nl = {
   portalPasswordMismatch: 'De twee nieuwe wachtwoorden zijn niet gelijk.',
   portalPasswordError: 'Uw wachtwoord kon niet worden gewijzigd. Probeer het later opnieuw.',
   portalStatusEnded:
-    'Uw lidmaatschap is beëindigd. Neem contact met ons op als dat niet klopt.',
+    'Uw account is beëindigd. Neem contact met ons op als dat niet klopt.',
   portalRequired: 'verplicht',
   headerLogin: 'Inloggen',
   donateFrequencyLabel: 'Hoe wilt u geven?',
@@ -467,13 +472,13 @@ export const nl = {
   donateNotLiveBody:
     'De koppeling met onze betaaldienst is nog niet actief. U ziet het formulier alvast; zodra de bankrekening en Mollie geregeld zijn, werkt de knop hieronder.',
 
-  headerMyAccount: 'Mijn omgeving',
+  headerMyAccount: 'Mijn SAMENZIN',
   portalNavHours: 'Mijn uren',
   portalNavTasks: 'Mijn taken',
   portalNavCourses: 'Mijn cursussen',
   portalNavEvents: 'Mijn evenementen',
   portalRoleVrijwilliger: 'Vrijwilliger',
-  portalRoleLid: 'Lid',
+  portalRoleLid: 'Deelnemer',
   portalRoleBestuur: 'Bestuurslid',
   portalCommissionPrefix: 'commissie',
   portalStatOpenTasks: 'Open taken',
@@ -550,7 +555,7 @@ export const nl = {
   portalForgotBackToLogin: 'Terug naar inloggen',
 
   portalResetTitle: 'Wachtwoord instellen',
-  portalResetIntro: 'Kies een wachtwoord waarmee u inlogt op Mijn omgeving.',
+  portalResetIntro: 'Kies een wachtwoord waarmee u inlogt op Mijn SAMENZIN.',
   portalResetSubmit: 'Wachtwoord instellen',
   portalResetSubmitting: 'Bezig met instellen\u2026',
   portalResetSuccess: 'Uw wachtwoord is ingesteld. U kunt nu inloggen.',

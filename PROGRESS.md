@@ -225,6 +225,27 @@ database stopped, which is the situation in GitHub Actions.
       UI itself was not clicked through. The R2 CORS rule was added and uploads of a
       photo and a video were tested on the Preview on 2026-11-18 before the merge.
 
+- **ANBI corrections, 2026-12-02, on `dev` locally, NOT committed or applied anywhere.**
+  Source: `docs/SamenZin-website-degisiklikleri-01-12-2026-v2.pdf` (items 1–10, 15, 16).
+  Code: `tradeName` on AnbiGegevens (shown on /anbi, checked by `check-anbi`); `linkTo`
+  on Projects (card links elsewhere, project page redirects); `/cursussen` renders the
+  CMS page `cursussen` as its introduction; a course always shows its tariff
+  ("Bijdrage: € x per cursusdeel" / "Deelname is kosteloos" / "Bijdrage wordt
+  aangekondigd", huishoudelijk reglement 4.4); "Mijn omgeving" is "Mijn SAMENZIN" and
+  no visitor-facing text says lid/leden; menu gets Studieondersteuning under Meedoen;
+  redirect from the old housing project address. Migration
+  `20261202_215208_anbi_trade_name_project_link`.
+  Content: `scripts/apply-anbi-corrections.ts`, dry run by default, idempotent. Tested on
+  a local copy of Neon dev filled with the loaders and the live /anbi text: every rule
+  found its target, a second run changed nothing, pages render. Rules marked PROPOSAL
+  (housing leftovers the PDF gives no text for) need the board's yes before production.
+  Order: push → deploy runs the migration → dry run → `APPLY=1 bash scripts/load.sh
+  --uploads apply-anbi-corrections.ts dev` → check Preview → same for production.
+  **The Word files in docs/ still hold the old text**: running `pnpm load:projecten` or
+  `load:over-ons` afterwards would bring it back. Update them before any reload.
+  Not done: studie@samenzin.org (item 12), privacyverklaring clause (13) and its
+  "ledenportaal" heading 3.10, beleidsplan PDF (11, waits on the board).
+
 ## Next up
 
 0. **Before recurring gifts go live in production:** SMTP must work there (the monthly

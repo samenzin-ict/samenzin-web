@@ -48,7 +48,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   entries.push({ url: `${siteUrl}/vrijwilligers`, priority: 0.6 })
   if (MEMBERSHIP_APPLICATIONS_OPEN) entries.push({ url: `${siteUrl}/lid-worden`, priority: 0.6 })
 
-  for (const project of projects) {
+  // A project that points elsewhere has no page of its own to list.
+  for (const project of projects.filter((p) => !p.linkTo)) {
     entries.push({
       url: `${siteUrl}/projecten/${project.slug}`,
       lastModified: project.updatedAt ? new Date(project.updatedAt) : undefined,
@@ -80,5 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  return entries
+  // A fixed route can also have a Pages document for its introduction
+  // (/projecten, /cursussen); list each address once.
+  return entries.filter((entry, index) => entries.findIndex((e) => e.url === entry.url) === index)
 }

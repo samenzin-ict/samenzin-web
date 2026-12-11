@@ -12,7 +12,7 @@ export const MIN_HOURS_PER_ENTRY = 0.25
 /**
  * Hours a volunteer registers for themselves. ROADMAP 3.5.
  *
- * Written by members through Mijn omgeving, never by the public. The `member`
+ * Written by members through Mijn SAMENZIN, never by the public. The `member`
  * field is set from the session and forced on every write, so a member cannot
  * file hours under somebody else's name even by posting a crafted form.
  *
@@ -51,7 +51,7 @@ export const VolunteerHours: CollectionConfig = {
     defaultColumns: ['date', 'member', 'hours', 'commission', 'activity'],
     group: 'Mensen',
     description:
-      'Uren die vrijwilligers zelf hebben ingevoerd in Mijn omgeving. Bevat persoonsgegevens.',
+      'Uren die vrijwilligers zelf hebben ingevoerd in Mijn SAMENZIN. Bevat persoonsgegevens.',
   },
   defaultSort: '-date',
   timestamps: true,

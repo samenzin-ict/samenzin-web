@@ -54,6 +54,15 @@ export const AnbiGegevens: GlobalConfig = {
               admin: { description: 'De naam zoals die in de statuten en bij de KVK staat.' },
             },
             {
+              name: 'tradeName',
+              type: 'text',
+              label: 'Gebruikte naam (handelsnaam)',
+              admin: {
+                description:
+                  'De naam waaronder de stichting naar buiten treedt, zoals die als handelsnaam bij de KVK staat. De ANBI-publicatieplicht vraagt om beide namen.',
+              },
+            },
+            {
               name: 'kvkNumber',
               type: 'text',
               label: 'KVK-nummer',

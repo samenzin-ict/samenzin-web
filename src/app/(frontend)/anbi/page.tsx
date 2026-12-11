@@ -89,6 +89,7 @@ export default async function AnbiPage() {
   const organisation: { term: string; value: string }[] = (
     [
       { term: messages.anbiStatutoryName, value: anbi.statutoryName },
+      { term: messages.anbiTradeName, value: anbi.tradeName },
       { term: messages.anbiKvk, value: anbi.kvkNumber },
       {
         term: messages.anbiRsin,

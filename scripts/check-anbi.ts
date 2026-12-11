@@ -52,6 +52,12 @@ const anbi = await payload.findGlobal({ slug: 'anbi-gegevens', depth: 0, overrid
 
 // ---- Content the Belastingdienst requires -----------------------------------
 check('mandatory', 'Statutaire naam', filled(anbi.statutoryName))
+check(
+  'mandatory',
+  'Gebruikte naam (handelsnaam)',
+  filled(anbi.tradeName),
+  'De stichting treedt naar buiten als SAMENZIN; de publicatieplicht vraagt om beide namen.',
+)
 check('mandatory', 'RSIN / fiscaal nummer', filled(anbi.rsin))
 check('mandatory', 'KVK-nummer', filled(anbi.kvkNumber))
 check('mandatory', 'Post- of bezoekadres', filled(anbi.contact?.address))
