@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import Image from 'next/image'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { CalendarDays, MapPin, Users } from 'lucide-react'
 
 import { RichTextContent } from '@/components/RichTextContent'
@@ -60,6 +60,7 @@ export default async function ProjectPage({ params }: Params) {
   const project = await getProjectBySlug(slug, undefined, isDraft)
 
   if (!project) notFound()
+  if (project.linkTo) redirect(project.linkTo)
 
   const messages = getMessages()
 

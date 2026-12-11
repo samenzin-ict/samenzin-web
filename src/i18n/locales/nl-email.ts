@@ -37,14 +37,14 @@ export const nlEmail = {
    * out except by being telephoned.
    */
   memberWelcome: ({ name, url }: Named & { url: string }): EmailTemplate => ({
-    subject: 'Welkom — stel uw wachtwoord in voor Mijn omgeving',
-    preview: 'Uw account voor Mijn omgeving staat klaar.',
+    subject: 'Welkom — stel uw wachtwoord in voor Mijn SAMENZIN',
+    preview: 'Uw account voor Mijn SAMENZIN staat klaar.',
     blocks: [
       { type: 'heading', text: 'Welkom bij Samenleving en Zingeving' },
       { type: 'paragraph', text: greeting(name) },
       {
         type: 'paragraph',
-        text: 'Uw aanmelding is goedgekeurd en er staat een account voor u klaar in Mijn omgeving. Daar ziet u uw taken, de cursussen die u volgt en de evenementen waarvoor u zich heeft aangemeld.',
+        text: 'Uw aanmelding is goedgekeurd en er staat een account voor u klaar in Mijn SAMENZIN. Daar ziet u uw taken, de cursussen die u volgt en de evenementen waarvoor u zich heeft aangemeld.',
       },
       {
         type: 'paragraph',
@@ -72,7 +72,7 @@ export const nlEmail = {
       { type: 'paragraph', text: greeting(name) },
       {
         type: 'paragraph',
-        text: 'U heeft aangegeven dat u uw wachtwoord voor Mijn omgeving niet meer weet. Met de knop hieronder stelt u een nieuw wachtwoord in.',
+        text: 'U heeft aangegeven dat u uw wachtwoord voor Mijn SAMENZIN niet meer weet. Met de knop hieronder stelt u een nieuw wachtwoord in.',
       },
       { type: 'button', label: 'Nieuw wachtwoord instellen', url },
       {
@@ -107,7 +107,7 @@ export const nlEmail = {
       { type: 'paragraph', text: greeting(name) },
       {
         type: 'paragraph',
-        text: 'In Mijn omgeving staat een nieuwe taak voor u klaar.',
+        text: 'In Mijn SAMENZIN staat een nieuwe taak voor u klaar.',
       },
       {
         type: 'facts',
@@ -145,7 +145,7 @@ export const nlEmail = {
       },
       {
         type: 'paragraph',
-        text: 'In Mijn omgeving ziet u uw inschrijving terug en kunt u volgen hoe ver u bent. Kunt u niet meer meedoen? Dan kunt u zich op de cursuspagina weer uitschrijven, zolang de cursus nog niet is begonnen.',
+        text: 'In Mijn SAMENZIN ziet u uw inschrijving terug en kunt u volgen hoe ver u bent. Kunt u niet meer meedoen? Dan kunt u zich op de cursuspagina weer uitschrijven, zolang de cursus nog niet is begonnen.',
       },
       { type: 'button', label: 'Naar de cursus', url },
       { type: 'paragraph', text: signOff },
@@ -253,7 +253,7 @@ export const nlEmail = {
       },
       {
         type: 'paragraph',
-        text: 'Wij maken uw account voor Mijn omgeving in orde en nemen contact met u op zodra u kunt inloggen.',
+        text: 'Wij maken uw account voor Mijn SAMENZIN in orde en nemen contact met u op zodra u kunt inloggen.',
       },
       { type: 'paragraph', text: signOff },
     ],

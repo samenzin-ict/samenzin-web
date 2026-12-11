@@ -140,6 +140,23 @@ export const Projects: CollectionConfig = {
       },
     },
     {
+      /*
+       * For a project whose text is a page of its own elsewhere on the site.
+       * The card links there and /projecten/<slug> forwards to it, so the
+       * text is written once.
+       */
+      name: 'linkTo',
+      type: 'text',
+      label: 'Verwijst naar',
+      validate: (value: string | null | undefined) =>
+        !value || /^\/[a-z0-9\-/]*$/.test(value) || 'Een adres op deze site, beginnend met /, bijvoorbeeld /cursussen.',
+      admin: {
+        position: 'sidebar',
+        description:
+          'Optioneel. Staat de tekst van dit project al op een andere pagina van de site, vul dan dat adres in (bijvoorbeeld /cursussen). De kaart verwijst er dan naartoe en de projectpagina stuurt bezoekers door.',
+      },
+    },
+    {
       name: 'excerpt',
       type: 'textarea',
       localized: true,

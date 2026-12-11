@@ -45,6 +45,20 @@ const nextConfig: NextConfig = {
         : []),
     ],
   },
+  /*
+   * Addresses that moved. The student housing plan was dropped from the
+   * beleidsplan in November 2026 and its project became "Ruimten voor
+   * bezinning en gebed"; links to the old address land on the new one.
+   */
+  async redirects() {
+    return [
+      {
+        source: '/projecten/studentenhuisvesting-en-ruimten-voor-bezinning',
+        destination: '/projecten/ruimten-voor-bezinning-en-gebed',
+        permanent: true,
+      },
+    ]
+  },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],

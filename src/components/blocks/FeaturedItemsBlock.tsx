@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ProjectStatus } from '@/components/projects/ProjectStatus'
 import { Container } from '@/components/layout/Container'
 import { getProjects } from '@/lib/payload'
+import { projectPath } from '@/lib/projects'
 import { cn } from '@/lib/utils'
 import type { Media, Project } from '@/payload-types'
 
@@ -44,7 +45,7 @@ export async function FeaturedItemsBlock({
           title: project.title,
           description: project.excerpt,
           image: project.image,
-          url: `/projecten/${project.slug}`,
+          url: projectPath(project),
           phase: project.phase,
         }))
       : (items ?? [])

@@ -521,6 +521,10 @@ export interface Project {
    */
   order?: number | null;
   /**
+   * Optioneel. Staat de tekst van dit project al op een andere pagina van de site, vul dan dat adres in (bijvoorbeeld /cursussen). De kaart verwijst er dan naartoe en de projectpagina stuurt bezoekers door.
+   */
+  linkTo?: string | null;
+  /**
    * Een of twee zinnen. Wordt getoond op de kaart in het overzicht.
    */
   excerpt?: string | null;
@@ -793,6 +797,9 @@ export interface Course {
    */
   duration?: string | null;
   price?: {
+    /**
+     * Het bestuur stelt het tarief vast voordat de cursus wordt aangekondigd (huishoudelijk reglement art. 4.4). Zonder bedrag en zonder vinkje toont de site "Bijdrage wordt aangekondigd".
+     */
     isFree?: boolean | null;
     amount?: number | null;
   };
@@ -900,7 +907,7 @@ export interface VolunteerApplication {
   createdAt: string;
 }
 /**
- * Uren die vrijwilligers zelf hebben ingevoerd in Mijn omgeving. Bevat persoonsgegevens.
+ * Uren die vrijwilligers zelf hebben ingevoerd in Mijn SAMENZIN. Bevat persoonsgegevens.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "volunteer-hours".
@@ -930,7 +937,7 @@ export interface VolunteerHour {
   createdAt: string;
 }
 /**
- * Leden met een eigen inlog voor Mijn omgeving. Leden kunnen niet in dit beheerpaneel. Een lid stelt zijn eigen wachtwoord in via de link die het bij goedkeuring krijgt, of via "Wachtwoord vergeten" op de inlogpagina. Let op: een lid verwijderen wist ook de uren die dit lid heeft ingevoerd. Wilt u het lidmaatschap alleen beëindigen, zet de status dan op Beëindigd.
+ * Leden met een eigen inlog voor Mijn SAMENZIN. Leden kunnen niet in dit beheerpaneel. Een lid stelt zijn eigen wachtwoord in via de link die het bij goedkeuring krijgt, of via "Wachtwoord vergeten" op de inlogpagina. Let op: een lid verwijderen wist ook de uren die dit lid heeft ingevoerd. Wilt u het lidmaatschap alleen beëindigen, zet de status dan op Beëindigd.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "members".
@@ -984,7 +991,7 @@ export interface Member {
   collection: 'members';
 }
 /**
- * Taken die vrijwilligers in Mijn omgeving zien en kunnen afvinken. Het lid krijgt bericht zodra u een taak aan hem toewijst.
+ * Taken die vrijwilligers in Mijn SAMENZIN zien en kunnen afvinken. Het lid krijgt bericht zodra u een taak aan hem toewijst.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "member-tasks".
@@ -1615,6 +1622,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   phase?: T;
   phaseNote?: T;
   order?: T;
+  linkTo?: T;
   excerpt?: T;
   image?: T;
   body?: T;
@@ -2183,6 +2191,10 @@ export interface AnbiGegeven {
    * De naam zoals die in de statuten en bij de KVK staat.
    */
   statutoryName: string;
+  /**
+   * De naam waaronder de stichting naar buiten treedt, zoals die als handelsnaam bij de KVK staat. De ANBI-publicatieplicht vraagt om beide namen.
+   */
+  tradeName?: string | null;
   kvkNumber?: string | null;
   rsin?: string | null;
   foundedOn?: string | null;
@@ -2542,6 +2554,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
  */
 export interface AnbiGegevensSelect<T extends boolean = true> {
   statutoryName?: T;
+  tradeName?: T;
   kvkNumber?: T;
   rsin?: T;
   foundedOn?: T;

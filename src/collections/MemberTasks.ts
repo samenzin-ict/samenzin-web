@@ -38,7 +38,7 @@ export const MemberTasks: CollectionConfig = {
     defaultColumns: ['title', 'member', 'dueAt', 'done'],
     group: 'Mensen',
     description:
-      'Taken die vrijwilligers in Mijn omgeving zien en kunnen afvinken. Het lid krijgt bericht zodra u een taak aan hem toewijst.',
+      'Taken die vrijwilligers in Mijn SAMENZIN zien en kunnen afvinken. Het lid krijgt bericht zodra u een taak aan hem toewijst.',
   },
   defaultSort: 'dueAt',
   timestamps: true,

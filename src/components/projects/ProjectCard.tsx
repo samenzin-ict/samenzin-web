@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { ProjectStatus } from '@/components/projects/ProjectStatus'
+import { projectPath } from '@/lib/projects'
 import type { Media, Project } from '@/payload-types'
 
 /**
@@ -49,7 +50,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
 
         <h2 className="font-heading text-xl text-primary">
-          <Link href={`/projecten/${project.slug}`} className="underline-offset-4 hover:underline">
+          <Link href={projectPath(project)} className="underline-offset-4 hover:underline">
             {project.title}
           </Link>
         </h2>

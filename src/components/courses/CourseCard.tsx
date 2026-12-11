@@ -38,7 +38,7 @@ export function CourseCard({ course }: { course: Course }) {
               {LEVEL_LABELS[course.level]}
             </span>
           ) : null}
-          <PriceBadge price={course.price} />
+          <PriceBadge price={course.price} wording="course" />
         </div>
 
         <h2 className="font-heading text-xl text-primary">

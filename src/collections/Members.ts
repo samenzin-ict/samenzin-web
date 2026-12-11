@@ -182,7 +182,7 @@ export const Members: CollectionConfig = {
     defaultColumns: ['name', 'email', 'status', 'memberSince'],
     group: 'Mensen',
     description:
-      'Leden met een eigen inlog voor Mijn omgeving. Leden kunnen niet in dit beheerpaneel. Een lid stelt zijn eigen wachtwoord in via de link die het bij goedkeuring krijgt, of via "Wachtwoord vergeten" op de inlogpagina. Let op: een lid verwijderen wist ook de uren die dit lid heeft ingevoerd. Wilt u het lidmaatschap alleen beëindigen, zet de status dan op Beëindigd.',
+      'Leden met een eigen inlog voor Mijn SAMENZIN. Leden kunnen niet in dit beheerpaneel. Een lid stelt zijn eigen wachtwoord in via de link die het bij goedkeuring krijgt, of via "Wachtwoord vergeten" op de inlogpagina. Let op: een lid verwijderen wist ook de uren die dit lid heeft ingevoerd. Wilt u het lidmaatschap alleen beëindigen, zet de status dan op Beëindigd.',
   },
   fields: [
     { name: 'name', type: 'text', required: true, label: 'Naam', maxLength: 200 },
@@ -246,7 +246,7 @@ export const Members: CollectionConfig = {
       type: 'collapsible',
       label: 'Contactgegevens',
       admin: {
-        description: 'Het lid onderhoudt deze gegevens zelf in Mijn omgeving.',
+        description: 'Het lid onderhoudt deze gegevens zelf in Mijn SAMENZIN.',
       },
       fields: [
         { name: 'phone', type: 'text', label: 'Telefoonnummer', maxLength: 40 },

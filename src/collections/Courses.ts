@@ -101,12 +101,21 @@ export const Courses: CollectionConfig = {
       type: 'group',
       label: 'Deelname',
       fields: [
-        { name: 'isFree', type: 'checkbox', defaultValue: true, label: 'Gratis' },
+        {
+          name: 'isFree',
+          type: 'checkbox',
+          defaultValue: false,
+          label: 'Kosteloos',
+          admin: {
+            description:
+              'Het bestuur stelt het tarief vast voordat de cursus wordt aangekondigd (huishoudelijk reglement art. 4.4). Zonder bedrag en zonder vinkje toont de site "Bijdrage wordt aangekondigd".',
+          },
+        },
         {
           name: 'amount',
           type: 'number',
           min: 0,
-          label: 'Bedrag in euro',
+          label: 'Bijdrage per cursusdeel, in euro',
           admin: { condition: (_, siblingData) => !siblingData?.isFree },
         },
       ],
