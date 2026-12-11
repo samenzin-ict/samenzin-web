@@ -11,6 +11,10 @@
  * for as long as nothing is published there
  * (src/lib/navigation.ts). Lid worden is gone: membership is not requested
  * through the site (src/lib/membership.ts).
+ *
+ * Studieondersteuning sits under Meedoen since 2026-12-02: the ANBI letter says
+ * the conditions and the way to apply are published, and a page that can only
+ * be found through the project grid is not published in any useful sense.
  */
 export const MAIN_NAVIGATION = [
   {
@@ -26,13 +30,14 @@ export const MAIN_NAVIGATION = [
   {
     label: 'Activiteiten',
     children: [
+      { label: 'Cursussen en lessenreeksen', url: '/cursussen' },
       { label: 'Agenda', url: '/agenda' },
-      { label: 'Cursussen', url: '/cursussen' },
     ],
   },
   {
     label: 'Meedoen',
     children: [
+      { label: 'Studieondersteuning', url: '/projecten/studieondersteuning' },
       { label: 'Vrijwilliger worden', url: '/vrijwilligers' },
       { label: 'Doneren', url: '/doneren' },
     ],

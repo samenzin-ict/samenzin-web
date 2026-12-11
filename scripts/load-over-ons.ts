@@ -213,7 +213,7 @@ const body = document.blocks.map((block) => {
       tone: block.tone,
       content: toLexical(
         block.body.map((paragraph) =>
-          paragraph.type !== 'ul' && typeof paragraph.text === 'string'
+          'text' in paragraph && typeof paragraph.text === 'string'
             ? { ...paragraph, text: withAnbi(paragraph.text) }
             : paragraph,
         ),

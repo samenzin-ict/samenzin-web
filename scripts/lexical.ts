@@ -27,6 +27,7 @@ export type Inline = string | Run[]
 export type TextBlock =
   | { type: 'p' | 'h2' | 'h3'; text: Inline }
   | { type: 'ul'; items: Inline[] }
+  | { type: 'ol'; items: Inline[] }
 
 /** Lexical's bitfield for character formatting; 1 is bold. */
 const BOLD = 1
@@ -55,13 +56,13 @@ const container = (type: string, children: unknown[], extra: Record<string, unkn
 })
 
 const node = (block: TextBlock) => {
-  if (block.type === 'ul') {
+  if (block.type === 'ul' || block.type === 'ol') {
     return container(
       'list',
       block.items.map((item, index) =>
         container('listitem', inlineNodes(item), { value: index + 1 }),
       ),
-      { listType: 'bullet', start: 1, tag: 'ul' },
+      { listType: block.type === 'ul' ? 'bullet' : 'number', start: 1, tag: block.type },
     )
   }
 
