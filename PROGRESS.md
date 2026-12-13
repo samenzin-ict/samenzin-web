@@ -225,28 +225,26 @@ database stopped, which is the situation in GitHub Actions.
       UI itself was not clicked through. The R2 CORS rule was added and uploads of a
       photo and a video were tested on the Preview on 2026-11-18 before the merge.
 
-- **ANBI corrections, 2026-12-02, on `dev` locally, NOT committed or applied anywhere.**
-  Source: `docs/SamenZin-website-degisiklikleri-01-12-2026-v2.pdf` (items 1–10, 15, 16).
-  Code: `tradeName` on AnbiGegevens (shown on /anbi, checked by `check-anbi`); `linkTo`
-  on Projects (card links elsewhere, project page redirects); `/cursussen` renders the
-  CMS page `cursussen` as its introduction; a course always shows its tariff
-  ("Bijdrage: € x per cursusdeel" / "Deelname is kosteloos" / "Bijdrage wordt
-  aangekondigd", huishoudelijk reglement 4.4); "Mijn omgeving" is "Mijn SAMENZIN" and
-  no visitor-facing text says lid/leden; menu gets Studieondersteuning under Meedoen;
-  redirect from the old housing project address. Migration
-  `20261202_215208_anbi_trade_name_project_link`.
-  Content: `scripts/apply-anbi-corrections.ts`, dry run by default, idempotent. Tested on
-  a local copy of Neon dev filled with the loaders and the live /anbi text: every rule
-  found its target, a second run changed nothing, pages render. Rules marked PROPOSAL
-  (housing leftovers the PDF gives no text for) need the board's yes before production.
-  Order: push → deploy runs the migration → dry run → `APPLY=1 bash scripts/load.sh
-  --uploads apply-anbi-corrections.ts dev` → check Preview → same for production.
-  **The Word files in docs/ still hold the old text**: running `pnpm load:projecten` or
-  `load:over-ons` afterwards would bring it back. Update them before any reload.
-  Not done: studie@samenzin.org (item 12), privacyverklaring clause (13) and its
-  "ledenportaal" heading 3.10, beleidsplan PDF (11, waits on the board).
+- [x] **ANBI corrections, live on production 2026-12-13.** Source:
+      `docs/SamenZin-website-degisiklikleri-01-12-2026-v2.pdf` (items 1–10, 15, 16).
+      Code (merge `71bf0d7`): `tradeName` on AnbiGegevens, `linkTo` on Projects, the
+      `/cursussen` introduction from the CMS page `cursussen`, course tariffs per
+      huishoudelijk reglement 4.4, "Mijn SAMENZIN", Studieondersteuning under Meedoen,
+      redirect from the old housing project address. Content was written by
+      `scripts/apply-anbi-corrections.ts` on production, PROPOSAL rules included at the
+      maintainer's instruction (the board checks them afterwards). Neon dev was skipped:
+      it holds demo content only, so the script finds nothing there.
+      **The Word files in docs/ still hold the old text**: `pnpm load:projecten` or
+      `load:over-ons` would bring it back. Update them before any reload.
 
 ## Next up
+
+0a. **studie@samenzin.org does not exist yet**, and /projecten/studieondersteuning tells
+    students to write to it. Create it as a Google Group (no extra licence) with the
+    penningmeester and one board member as the only members, not as an alias of the
+    shared admin mailbox (AVG: only two people may read these). Then send a test mail.
+0b. ANBI items still open: privacyverklaring clause for student applications (13) and its
+    heading "3.10 Het ledenportaal" (16); the beleidsplan PDF once the board re-adopts it (11).
 
 0. **Before recurring gifts go live in production:** SMTP must work there (the monthly
    tab stays in its "binnenkort" state until `SMTP_HOST` is set). Done on 2026-11-04:
