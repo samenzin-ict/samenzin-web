@@ -361,6 +361,13 @@ Still open:
 
 ## Needs a decision before it can be finished
 
+- [ ] **Two-factor login (TOTP) for `/admin`. Deferred 2026-12-21, not dropped.**
+      Payload 3.88 has no built-in 2FA; it takes a plug-in, which is a new dependency.
+      The maintainer chose to wait. Until then the measures are personal accounts (no
+      shared admin@ login), strong passwords, Payload's 2-hour session and its lockout
+      after 5 failed attempts. Revisit when: Payload ships 2FA itself, the number of
+      admin accounts grows, or an audit asks for it. First check whether Payload has
+      added it natively before picking a plug-in. See `docs/tweestapsverificatie.md`.
 - [ ] **Avenir or Nunito Sans.** The guidelines specify Avenir, which needs a paid web
       licence. Nunito Sans stands in for it. If the foundation buys the licence, swapping
       is two files and two lines; see `src/fonts/README.md`. Needs the media commission.

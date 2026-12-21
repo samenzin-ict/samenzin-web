@@ -64,6 +64,8 @@ ingebouwde tweestapsverificatie. Wat er wel is:
 Echte 2FA in het beheerpaneel kan met een extra pakket (een plug-in voor TOTP-codes).
 Dat is een nieuwe afhankelijkheid en dus een besluit van het bestuur; tot dan zijn eigen
 accounts en sterke wachtwoorden de maatregel.
+Op 21 december 2026 is besloten daar nog mee te wachten; het staat als open punt in
+`PROGRESS.md`.
 
 ## Automatisch verwijderen (ICT 1 en 7)
 
