@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdmin } from '@/access'
+import type { Donation } from '@/payload-types'
 
 /**
  * Mollie transaction records.
@@ -52,6 +53,35 @@ const csvCell = (value: unknown): string => {
  * from the gift itself. Change this and the statement has to change with it.
  */
 export const RETENTION_YEARS = 7
+
+/** How long a gift that was started but never paid is kept before it is deleted. */
+export const INTENT_RETENTION_MONTHS = 12
+
+/**
+ * The statuses of a gift where no money ever arrived. A charged-back gift is
+ * not one of them: the money came and went, and both movements are in the
+ * books.
+ */
+const NEVER_PAID: ReadonlySet<Donation['status']> = new Set([
+  'open',
+  'pending',
+  'canceled',
+  'expired',
+  'failed',
+])
+
+export const isNeverPaid = (status: Donation['status'] | undefined): boolean =>
+  status === undefined || NEVER_PAID.has(status)
+
+const intentDeadline = (): string => {
+  const date = new Date()
+  date.setMonth(date.getMonth() + INTENT_RETENTION_MONTHS)
+  return date.toISOString()
+}
+
+// 1 January, RETENTION_YEARS after the end of this year.
+const fiscalDeadline = (): string =>
+  new Date(Date.UTC(new Date().getFullYear() + RETENTION_YEARS + 1, 0, 1)).toISOString()
 
 export const Donations: CollectionConfig = {
   slug: 'donations',
@@ -136,39 +166,44 @@ export const Donations: CollectionConfig = {
   hooks: {
     beforeChange: [
       /**
-       * The clock on the seven-year obligation.
+       * Two clocks, depending on whether money ever arrived.
        *
-       * The privacyverklaring says donation records are kept seven years
-       * because the law requires it. Nothing acted on that, so they were kept
-       * for ever, which is a different promise.
+       * A gift that was paid falls under the seven-year fiscal obligation the
+       * privacyverklaring names. Counted from the end of the year the gift was
+       * made, which is how that period actually runs: a gift in 2026 is kept
+       * through 2033 and may go from 1 January 2034. What happens then is
+       * anonymising, not deleting. The amount, the date and the Mollie
+       * reference are what the accountant and the ANBI figures need; the
+       * donor's name and e-mail address are the personal data, and only those
+       * are removed.
        *
-       * Counted from the end of the year the gift was made, which is how the
-       * fiscal retention period actually runs: a gift in 2026 is kept through
-       * 2033 and may go from 1 January 2034.
+       * A gift that was started but never paid is only an intention. There is
+       * nothing to account for, so it is kept INTENT_RETENTION_MONTHS and then
+       * deleted outright (ICT 7, December 2026). Every record starts on this
+       * clock and moves to the fiscal one the moment it turns paid.
        *
-       * What happens then is anonymising, not deleting. The amount, the date
-       * and the Mollie reference are what the accountant and the ANBI figures
-       * need and what the obligation is about; the donor's name and e-mail
-       * address are the personal data, and only those are removed. Deleting
-       * the row would destroy a financial record to protect something that can
-       * be removed on its own. See src/lib/retention.ts.
+       * See src/lib/retention.ts, which reads the status to decide between
+       * deleting and anonymising.
        */
       ({ data, operation, originalDoc }) => {
-        if (operation === 'create') {
-          const year = new Date().getFullYear()
+        const status = (data?.status ?? originalDoc?.status) as Donation['status']
 
+        if (operation === 'create') {
           return {
             ...data,
-            // 1 January, RETENTION_YEARS after the end of this year.
-            deleteAfter: new Date(Date.UTC(year + RETENTION_YEARS + 1, 0, 1)).toISOString(),
+            deleteAfter: isNeverPaid(status) ? intentDeadline() : fiscalDeadline(),
           }
         }
 
         /*
-         * Left alone on update. A null here is how an already-anonymised gift
-         * is marked done, and recalculating would put it back in the queue
-         * every single day.
+         * Otherwise left alone on update. A null here is how an
+         * already-anonymised gift is marked done, and recalculating would put
+         * it back in the queue every single day.
          */
+        if (isNeverPaid(originalDoc?.status) && !isNeverPaid(status)) {
+          return { ...data, deleteAfter: fiscalDeadline() }
+        }
+
         return data ?? originalDoc
       },
     ],
@@ -309,12 +344,12 @@ export const Donations: CollectionConfig = {
     {
       name: 'deleteAfter',
       type: 'date',
-      label: 'Naam weghalen na',
+      label: 'Opruimen na',
       admin: {
         position: 'sidebar',
         readOnly: true,
         date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMMM yyyy' },
-        description: `Automatisch ingevuld: ${RETENTION_YEARS} jaar na het einde van het jaar waarin de gift is gedaan, zoals de wet voorschrijft. Op die datum worden naam en e-mailadres weggehaald; het bedrag, de datum en het Mollie-kenmerk blijven staan voor de boekhouding.`,
+        description: `Automatisch ingevuld. Een betaalde gift: ${RETENTION_YEARS} jaar na het einde van het jaar waarin de gift is gedaan, zoals de wet voorschrijft; op die datum worden naam en e-mailadres weggehaald en blijven het bedrag, de datum en het Mollie-kenmerk staan voor de boekhouding. Een gift die nooit is betaald: ${INTENT_RETENTION_MONTHS} maanden na het starten, daarna wordt het hele record verwijderd.`,
       },
     },
   ],

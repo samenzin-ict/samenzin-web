@@ -142,6 +142,19 @@ export function ConfirmStep({ messages, draft }: { messages: Messages; draft: Vo
         />
       </div>
 
+      <div className="flex items-start gap-3">
+        <input
+          id="volunteer-keep-for-future"
+          name="keepForFuture"
+          type="checkbox"
+          value="yes"
+          className="mt-1 size-5 shrink-0 accent-primary"
+        />
+        <label htmlFor="volunteer-keep-for-future" className="text-sm">
+          {messages.volunteerKeepForFutureLabel}
+        </label>
+      </div>
+
       <p className="text-sm">
         {messages.volunteerPrivacyNotice}{' '}
         <Link href="/privacyverklaring" className="text-accent underline underline-offset-4">

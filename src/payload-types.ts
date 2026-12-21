@@ -900,7 +900,11 @@ export interface VolunteerApplication {
    */
   status: 'aangemeld' | 'in-gesprek' | 'goedgekeurd' | 'afgewezen';
   /**
-   * Automatisch ingevuld: 6 maanden na binnenkomst.
+   * De aanmelder heeft hier zelf toestemming voor gegeven. Zonder toestemming wordt een afgewezen aanmelding na 4 weken verwijderd.
+   */
+  keepForFuture?: boolean | null;
+  /**
+   * Automatisch ingevuld: 6 maanden na binnenkomst. Bij Afgewezen: 4 weken na de beslissing, of 12 maanden als de aanmelder daar toestemming voor gaf.
    */
   deleteAfter?: string | null;
   updatedAt: string;
@@ -1194,7 +1198,7 @@ export interface Donation {
   donorEmail?: string | null;
   paidAt?: string | null;
   /**
-   * Automatisch ingevuld: 7 jaar na het einde van het jaar waarin de gift is gedaan, zoals de wet voorschrijft. Op die datum worden naam en e-mailadres weggehaald; het bedrag, de datum en het Mollie-kenmerk blijven staan voor de boekhouding.
+   * Automatisch ingevuld. Een betaalde gift: 7 jaar na het einde van het jaar waarin de gift is gedaan, zoals de wet voorschrijft; op die datum worden naam en e-mailadres weggehaald en blijven het bedrag, de datum en het Mollie-kenmerk staan voor de boekhouding. Een gift die nooit is betaald: 12 maanden na het starten, daarna wordt het hele record verwijderd.
    */
   deleteAfter?: string | null;
   updatedAt: string;
@@ -1266,7 +1270,7 @@ export interface RecurringDonation {
   mollieSubscriptionId?: string | null;
   accessKey?: string | null;
   /**
-   * Automatisch: 14 maanden na de laatste incasso. Daarna worden naam en e-mailadres weggehaald.
+   * Automatisch: 14 maanden na de laatste incasso. Een maandelijkse gift die nooit is gestart: 12 maanden na de aanmelding. Daarna worden naam en e-mailadres weggehaald.
    */
   deleteAfter?: string | null;
   updatedAt: string;
@@ -1820,6 +1824,7 @@ export interface VolunteerApplicationsSelect<T extends boolean = true> {
   message?: T;
   vogStatus?: T;
   status?: T;
+  keepForFuture?: T;
   deleteAfter?: T;
   updatedAt?: T;
   createdAt?: T;

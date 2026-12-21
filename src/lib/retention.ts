@@ -1,5 +1,8 @@
 import type { Payload } from 'payload'
 
+import { isNeverPaid } from '@/collections/Donations'
+import type { Donation } from '@/payload-types'
+
 /**
  * Acting on the retention periods the privacyverklaring promises.
  *
@@ -49,6 +52,9 @@ export const RETENTION_RULES: readonly RetentionRule[] = [
    * finished the cheap work before.
    */
   { collection: 'members', action: 'delete' },
+  /*
+   * Anonymised when paid; deleted outright when the gift was never paid.
+   */
   { collection: 'donations', action: 'anonymise' },
   /*
    * A mandate: kept 14 months after the last collection, then the name and
@@ -57,7 +63,8 @@ export const RETENTION_RULES: readonly RetentionRule[] = [
   { collection: 'recurring-donations', action: 'anonymise' },
 ]
 
-export type RetentionCollection = RetentionRule['collection'] | 'event-registrations'
+export type RetentionCollection =
+  RetentionRule['collection'] | 'event-registrations' | 'volunteer-drafts'
 
 /**
  * "Tot 1 jaar na de activiteit" (privacyverklaring 3.9). Course enrolments are
@@ -116,6 +123,16 @@ export async function pruneExpired(payload: Payload): Promise<PruneResult[]> {
           continue
         }
 
+        /*
+         * A gift that was started and never paid is only an intention: no
+         * fiscal record to keep, so the whole row goes (ICT 7). See the
+         * beforeChange hook in src/collections/Donations.ts for both clocks.
+         */
+        if (isNeverPaid((doc as Donation).status)) {
+          await payload.delete({ collection: 'donations', id: doc.id, overrideAccess: true })
+          continue
+        }
+
         await payload.update({
           collection: 'donations',
           id: doc.id,
@@ -151,6 +168,7 @@ export async function pruneExpired(payload: Payload): Promise<PruneResult[]> {
   }
 
   results.push(await pruneEventRegistrations(payload))
+  results.push(await pruneDrafts(payload))
 
   return results
 }
@@ -191,6 +209,40 @@ async function pruneEventRegistrations(payload: Payload): Promise<PruneResult> {
   } catch (error) {
     return {
       collection: 'event-registrations',
+      action: 'delete',
+      affected: 0,
+      error: error instanceof Error ? error.message : 'Unknown error',
+    }
+  }
+}
+
+/**
+ * Volunteer form drafts that were abandoned halfway (src/lib/volunteer-draft.ts).
+ * A draft holds a name, an e-mail address and perhaps a telephone number, and
+ * one that is never submitted is never read again, so without this it would
+ * stay in the key-value store for good. That module is server-only and cannot
+ * be imported by the command-line runner, hence the prefix is repeated here.
+ */
+const VOLUNTEER_DRAFT_PREFIX = 'volunteer-draft:'
+
+async function pruneDrafts(payload: Payload): Promise<PruneResult> {
+  try {
+    const keys = (await payload.kv.keys()).filter((key) => key.startsWith(VOLUNTEER_DRAFT_PREFIX))
+    let affected = 0
+
+    for (const key of keys) {
+      const stored = await payload.kv.get<{ expiresAt?: number }>(key)
+
+      if (!stored?.expiresAt || stored.expiresAt < Date.now()) {
+        await payload.kv.delete(key)
+        affected += 1
+      }
+    }
+
+    return { collection: 'volunteer-drafts', action: 'delete', affected }
+  } catch (error) {
+    return {
+      collection: 'volunteer-drafts',
       action: 'delete',
       affected: 0,
       error: error instanceof Error ? error.message : 'Unknown error',

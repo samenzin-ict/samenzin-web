@@ -14,6 +14,12 @@ import {
 /** How long an application is kept before it should be deleted. */
 export const RETENTION_MONTHS = 6
 
+/** How long a turned-down application is kept, counted from the decision. */
+export const REJECTED_RETENTION_WEEKS = 4
+
+/** How long a turned-down application is kept when the applicant agreed to it. */
+export const REJECTED_KEPT_MONTHS = 12
+
 /**
  * People offering to volunteer. ROADMAP 2.6.
  *
@@ -39,8 +45,12 @@ export const RETENTION_MONTHS = 6
  * sources of truth for one fact. Removed while no real application existed
  * yet, because dropping a column once they do is a migration that loses data.
  *
- * Retention is six months, agreed with the maintainer. `deleteAfter` is filled
- * in when the application arrives and is shown in the list, so an overdue
+ * Retention (ICT 7, December 2026): six months from arrival while no decision
+ * has been made, which also covers goedgekeurd, since an approved volunteer
+ * then lives on as a member with its own clock (src/collections/Members.ts).
+ * Afgewezen shortens it to four weeks from the decision, or twelve months when
+ * the applicant ticked keepForFuture on the form. `deleteAfter` is filled in
+ * when the application arrives and is shown in the list, so an overdue
  * record is visible rather than theoretical. Deleting is not automatic; run
  * `pnpm prune:expired`, and a daily Vercel cron job calls the same code.
  *
@@ -79,6 +89,35 @@ export const VolunteerApplications: CollectionConfig = {
         deleteAfter.setMonth(deleteAfter.getMonth() + RETENTION_MONTHS)
 
         return { ...data, deleteAfter: deleteAfter.toISOString() }
+      },
+      /**
+       * Moves the clock when a decision is made or taken back. Only on a
+       * change of status, so other edits leave the date alone.
+       */
+      ({ data, operation, originalDoc }) => {
+        if (operation !== 'update' || !originalDoc) return data
+
+        const status = data.status ?? originalDoc.status
+        if (status === originalDoc.status) return data
+
+        if (status === 'afgewezen') {
+          const deleteAfter = new Date()
+          if (data.keepForFuture ?? originalDoc.keepForFuture) {
+            deleteAfter.setMonth(deleteAfter.getMonth() + REJECTED_KEPT_MONTHS)
+          } else {
+            deleteAfter.setDate(deleteAfter.getDate() + REJECTED_RETENTION_WEEKS * 7)
+          }
+          return { ...data, deleteAfter: deleteAfter.toISOString() }
+        }
+
+        if (originalDoc.status === 'afgewezen') {
+          // Decision taken back: back on the clock it arrived with.
+          const deleteAfter = new Date(originalDoc.createdAt)
+          deleteAfter.setMonth(deleteAfter.getMonth() + RETENTION_MONTHS)
+          return { ...data, deleteAfter: deleteAfter.toISOString() }
+        }
+
+        return data
       },
     ],
     afterChange: [
@@ -228,6 +267,21 @@ export const VolunteerApplications: CollectionConfig = {
     },
 
     {
+      /*
+       * The applicant's own choice on the form, so not something the
+       * coordinator can tick for them.
+       */
+      name: 'keepForFuture',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Mag bij afwijzing 1 jaar bewaard blijven',
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        description: `De aanmelder heeft hier zelf toestemming voor gegeven. Zonder toestemming wordt een afgewezen aanmelding na ${REJECTED_RETENTION_WEEKS} weken verwijderd.`,
+      },
+    },
+    {
       name: 'deleteAfter',
       type: 'date',
       label: 'Opruimen na',
@@ -235,7 +289,7 @@ export const VolunteerApplications: CollectionConfig = {
         position: 'sidebar',
         readOnly: true,
         date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMMM yyyy' },
-        description: `Automatisch ingevuld: ${RETENTION_MONTHS} maanden na binnenkomst.`,
+        description: `Automatisch ingevuld: ${RETENTION_MONTHS} maanden na binnenkomst. Bij Afgewezen: ${REJECTED_RETENTION_WEEKS} weken na de beslissing, of ${REJECTED_KEPT_MONTHS} maanden als de aanmelder daar toestemming voor gaf.`,
       },
     },
   ],

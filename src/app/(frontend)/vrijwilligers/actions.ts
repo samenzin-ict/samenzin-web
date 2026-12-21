@@ -182,6 +182,7 @@ export async function submitApplication(
         languageLevel: level && isLanguageLevel(level) ? level : null,
         availability: (draft.availability ?? []).filter(isAvailability),
         message: draft.message?.slice(0, 5000) || null,
+        keepForFuture: formData.get('keepForFuture') === 'yes',
         // Never anything else from a public form: an aanmelding arrives
         // undecided, and the coordinator is the only one who may change that.
         status: 'aangemeld',
