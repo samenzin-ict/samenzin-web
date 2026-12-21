@@ -147,40 +147,48 @@ export default async function ProjectPage({ params }: Params) {
           {/*
             The sidebar holds what a reader came to look up — who it is for,
             where the dates are, how to join — and the funding box when there is
-            one. It only appears when there is something to put in it, so a
-            project with neither does not get an empty box.
+            one. Below them sit two quick actions every project shares (asked
+            for on 2026-12-21): volunteering and getting in touch to take part.
+            Because those are always there, so is the sidebar.
           */}
-          {details.length > 0 || project.funding?.goal ? (
-            <aside className="h-fit space-y-6">
-              {details.length > 0 ? (
-                <dl className="divide-y divide-border rounded-lg border border-border bg-card">
-                  {details.map((detail) => (
-                    <div key={detail.id ?? detail.label} className="p-5">
-                      <dt className="font-heading text-base text-primary">{detail.label}</dt>
-                      <dd className="mt-1 text-sm">{detail.text}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : null}
+          <aside className="h-fit space-y-6">
+            {details.length > 0 ? (
+              <dl className="divide-y divide-border rounded-lg border border-border bg-card">
+                {details.map((detail) => (
+                  <div key={detail.id ?? detail.label} className="p-5">
+                    <dt className="font-heading text-base text-primary">{detail.label}</dt>
+                    <dd className="mt-1 text-sm">{detail.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
 
-              {/*
-                The amount shown is what an editor typed in for gifts that came
-                in away from the website, plus the paid donations earmarked for
-                this project. See src/lib/funding.ts.
-              */}
-              {project.funding?.goal ? (
-                <div className="space-y-4 rounded-lg border border-border bg-card p-5">
-                  <FundingProgress goal={project.funding.goal} raised={raised} />
+            {/*
+              The amount shown is what an editor typed in for gifts that came
+              in away from the website, plus the paid donations earmarked for
+              this project. See src/lib/funding.ts.
+            */}
+            {project.funding?.goal ? (
+              <div className="space-y-4 rounded-lg border border-border bg-card p-5">
+                <FundingProgress goal={project.funding.goal} raised={raised} />
 
-                  <Button asChild variant="cta" className="w-full">
-                    <Link href={`/doneren?project=${encodeURIComponent(project.slug)}`}>
-                      {messages.projectDonate}
-                    </Link>
-                  </Button>
-                </div>
-              ) : null}
-            </aside>
-          ) : null}
+                <Button asChild variant="cta" className="w-full">
+                  <Link href={`/doneren?project=${encodeURIComponent(project.slug)}`}>
+                    {messages.projectDonate}
+                  </Link>
+                </Button>
+              </div>
+            ) : null}
+
+            <nav aria-label={messages.projectQuickActionsLabel} className="flex flex-col gap-3">
+              <Button asChild>
+                <Link href="/vrijwilligers">{messages.projectVolunteer}</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/contact">{messages.projectJoin}</Link>
+              </Button>
+            </nav>
+          </aside>
         </div>
 
         {facts.length > 0 ? (
