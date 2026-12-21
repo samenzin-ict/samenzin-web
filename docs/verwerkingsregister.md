@@ -4,7 +4,7 @@ Register van verwerkingen van Stichting Samenleving en Zingeving, zoals artikel 
 het vraagt. Het beschrijft welke persoonsgegevens de stichting verwerkt, waarvoor, op
 welke grondslag, wie erbij kan, met wie ze gedeeld worden en hoe lang ze blijven.
 
-Bijgewerkt: 4 november 2026. Hoort bij privacyverklaring versie 1.4.
+Bijgewerkt: 13 december 2026. Hoort bij privacyverklaring versie 1.5.
 
 Dit bestand bevat geen persoonsgegevens, alleen soorten gegevens. Echte namen en
 adressen horen hier nooit in (CLAUDE.md, regel 2).
@@ -125,7 +125,7 @@ dagelijkse taak verwijdert of anonimiseert de rij op die datum.
 | Bewaartermijn | 6 maanden na binnenkomst, daarna automatisch verwijderd |
 | In de code | `src/collections/VolunteerApplications.ts` |
 
-### 7. Lidmaatschapsaanvragen
+### 7. Accountaanvragen (Mijn SAMENZIN)
 
 | | |
 | --- | --- |
@@ -134,18 +134,18 @@ dagelijkse taak verwijdert of anonimiseert de rij op die datum.
 | Gegevens | Naam, e-mailadres, motivatie, notities van de beoordeling |
 | Grondslag | Voorbereiding van de overeenkomst |
 | Toegang | Alleen beheerders |
-| Bewaartermijn | Afgewezen of zonder besluit: 6 maanden, daarna automatisch verwijderd. Goedgekeurd: bewaard als bewijs dat het lidmaatschap is toegekend, ook na het einde ervan (privacyverklaring 3.5) |
+| Bewaartermijn | Afgewezen of zonder besluit: 6 maanden, daarna automatisch verwijderd. Goedgekeurd: bewaard als bewijs dat het account is toegekend, ook nadat het is opgeheven (privacyverklaring 3.5) |
 | In de code | `src/collections/MembershipApplications.ts` |
 
-### 8. Leden en hun account (Mijn omgeving)
+### 8. Accounthouders (Mijn SAMENZIN)
 
 | | |
 | --- | --- |
-| Doel | Ledenadministratie, toegang tot de ledenomgeving |
-| Betrokkenen | Leden |
-| Gegevens | Naam, e-mailadres, wachtwoord (alleen versleuteld), telefoonnummer, adres, status, rol, commissie, lid sinds |
-| Grondslag | Uitvoering van de overeenkomst met het lid |
-| Toegang | Beheerders; het lid ziet en wijzigt de eigen gegevens |
+| Doel | Accountbeheer, toegang tot Mijn SAMENZIN |
+| Betrokkenen | Accounthouders |
+| Gegevens | Naam, e-mailadres, wachtwoord (alleen versleuteld), telefoonnummer, adres, status, rol, commissie, account sinds |
+| Grondslag | Uitvoering van de overeenkomst met de accounthouder |
+| Toegang | Beheerders; de accounthouder ziet en wijzigt de eigen gegevens |
 | Bewaartermijn | 2 jaar nadat de status "beëindigd" is geworden, daarna automatisch verwijderd, samen met 9 en 10 |
 | In de code | `src/collections/Members.ts`, `src/collections/Users.ts` |
 
@@ -154,11 +154,11 @@ dagelijkse taak verwijdert of anonimiseert de rij op die datum.
 | | |
 | --- | --- |
 | Doel | Inzet van vrijwilligers bijhouden en verdelen |
-| Betrokkenen | Leden |
+| Betrokkenen | Accounthouders |
 | Gegevens | Wie, datum, uren, activiteit, commissie; toegewezen taken |
 | Grondslag | Uitvoering van de overeenkomst |
-| Toegang | Het lid zelf; beheerders en de betreffende commissie |
-| Bewaartermijn | Zolang het lid bestaat; verdwijnt met het lid (8) |
+| Toegang | De accounthouder zelf; beheerders en de betreffende commissie |
+| Bewaartermijn | Zolang het account bestaat; verdwijnt met het account (8) |
 | In de code | `src/collections/VolunteerHours.ts`, `src/collections/MemberTasks.ts` |
 
 ### 10. Inschrijvingen voor cursussen en bijeenkomsten
@@ -166,10 +166,10 @@ dagelijkse taak verwijdert of anonimiseert de rij op die datum.
 | | |
 | --- | --- |
 | Doel | Deelname regelen, voortgang en aanwezigheid bijhouden |
-| Betrokkenen | Leden die zich zelf inschrijven |
+| Betrokkenen | Accounthouders die zich zelf inschrijven |
 | Gegevens | Wie, welke cursus of bijeenkomst, voortgang, aanwezigheid, afronding |
 | Grondslag | Uitvoering van de inschrijving |
-| Toegang | Het lid zelf; beheerders en de betreffende commissie |
+| Toegang | De accounthouder zelf; beheerders en de betreffende commissie |
 | Bewaartermijn | Bijeenkomsten: 1 jaar na de bijeenkomst (het einde, of zonder eindtijd het begin), daarna automatisch verwijderd (privacyverklaring 3.9). Cursussen: voortgang en afronding horen bij de ledenomgeving en verdwijnen met het lid (8; privacyverklaring 3.10) |
 | In de code | `src/collections/CourseEnrolments.ts`, `src/collections/EventRegistrations.ts` |
 
@@ -203,7 +203,7 @@ ze bij; de website-ontwikkelaar kan ze niet controleren.
 | Verwerking | Gegevens | Bewaartermijn (privacyverklaring) |
 | --- | --- | --- |
 | Taalmaatje | Naam, contact, taalniveau, koppeling, evaluatie | Traject + 2 jaar |
-| Ondersteunde studenten | Naam, contact, opleiding, financiële situatie, toekenning, betalingen | Dossier 2 jaar na afloop; betalingen 7 jaar |
+| Studieondersteuning: aanvragen en ondersteunde studenten | Naam, contact, opleiding, financiële situatie, toekenning, betalingen. Aanvragen komen binnen op studie@samenzin.org, alleen te lezen door de penningmeester en één ander bestuurslid | Niet toegekend: kort na het besluit verwijderd. Toegekend: dossier en betalingen 7 jaar (privacyverklaring 3.8) |
 | Nieuwsbrief | Naam, e-mailadres | Tot afmelding |
 | Foto's en video | Beeld van herkenbare personen, toestemming | Tot intrekking |
 | Sollicitanten | Brief, cv, gespreksgegevens | 4 weken na de procedure |
@@ -211,9 +211,9 @@ ze bij; de website-ontwikkelaar kan ze niet controleren.
 
 ## Open punten
 
-- **Goedgekeurde lidmaatschapsaanvragen** worden zonder einddatum bewaard. Dat staat
+- **Goedgekeurde accountaanvragen** worden zonder einddatum bewaard. Dat staat
   sinds versie 1.4 in de privacyverklaring, maar de AVG vraagt een termijn. Overweeg
-  ze te verwijderen een vast aantal jaren na het einde van het lidmaatschap.
+  ze te verwijderen een vast aantal jaren na het opheffen van het account.
 - **Beheeraccounts** hebben geen bewaartermijn. Spreek af dat een account wordt verwijderd
   zodra iemand stopt.
 - **Verwerkersovereenkomsten**: controleer dat die met Vercel, Neon, Cloudflare en

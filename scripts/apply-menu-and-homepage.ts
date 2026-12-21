@@ -10,6 +10,8 @@
  *   submenus.
  * - Every link to /lid-worden goes from the footer: membership is no longer
  *   requested through the site.
+ * - The footer's "Visie" link goes too (decided 2026-12-21): it only pointed
+ *   at /over-ons, which the menu already reaches as "Wie wij zijn".
  * - The homepage banner: "Word vrijwilliger" goes to the volunteer form rather
  *   than the contact page, and the band of figures under it is emptied,
  *   because its figures were placeholders.
@@ -30,13 +32,16 @@ import { MAIN_NAVIGATION } from './navigation'
 const MEMBERSHIP_URL = '/lid-worden'
 const VOLUNTEER_URL = '/vrijwilligers'
 
+const isDroppedFooterLink = (link: { label: string; url: string }) =>
+  link.url === MEMBERSHIP_URL || /^visie$/i.test(link.label.trim())
+
 const payload = await getPayload({ config })
 
 const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })
 
 const footerColumns = (settings.footerColumns ?? []).map((column) => ({
   ...column,
-  links: (column.links ?? []).filter((link) => link.url !== MEMBERSHIP_URL),
+  links: (column.links ?? []).filter((link) => !isDroppedFooterLink(link)),
 }))
 
 const removed =
@@ -50,7 +55,7 @@ await payload.updateGlobal({
 })
 
 console.log(`  menu: ${MAIN_NAVIGATION.map((item) => item.label).join(' · ')}`)
-console.log(`  footer: removed ${removed} link(s) to ${MEMBERSHIP_URL}`)
+console.log(`  footer: removed ${removed} link(s) to ${MEMBERSHIP_URL} or labelled Visie`)
 
 const { docs } = await payload.find({
   collection: 'pages',

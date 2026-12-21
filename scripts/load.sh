@@ -72,6 +72,25 @@ case "$BRANCH" in
     ;;
 esac
 
+# Since the ANBI corrections of December 2026 the admin panel, not the Word
+# file, holds the current text of the projects and of /over-ons:
+# scripts/apply-anbi-corrections.ts changed it in place and the Word files in
+# docs/ were not rewritten. Loading them again would put the text back that the
+# letter to the Belastingdienst says is gone. Refuse on a hosted database unless
+# asked for in so many words, and then apply the corrections again straight after.
+case "$SCRIPT" in
+  load-projecten.ts | load-over-ons.ts)
+    if [[ "$BRANCH" != "local" && "${REPLACE_LIVE_CONTENT:-}" != "1" ]]; then
+      echo "Refusing to run $SCRIPT on '$BRANCH'." >&2
+      echo "The Word file in docs/ predates the ANBI corrections of December 2026;" >&2
+      echo "loading it would undo them. Edit the text in the admin panel instead." >&2
+      echo "If you really mean to reload: REPLACE_LIVE_CONTENT=1, and afterwards" >&2
+      echo "  APPLY=1 bash scripts/load.sh --uploads apply-anbi-corrections.ts $BRANCH" >&2
+      exit 1
+    fi
+    ;;
+esac
+
 SECRET="$(read_for_branch PAYLOAD_SECRET)"
 
 if [[ -z "$URI" ]]; then

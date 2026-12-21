@@ -191,7 +191,6 @@ await payload.updateGlobal({
       {
         title: 'Over ons',
         links: [
-          { label: 'Visie', url: '/over-ons' },
           { label: 'ANBI', url: '/anbi' },
         ],
       },

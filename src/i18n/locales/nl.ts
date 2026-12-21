@@ -148,6 +148,9 @@ export const nl = {
   projectFundingOf: 'van',
   projectFundingLabel: 'Voortgang van het inzamelingsdoel',
   projectDonate: 'Doneer aan dit project',
+  projectQuickActionsLabel: 'Meedoen aan dit project',
+  projectVolunteer: 'Word vrijwilliger',
+  projectJoin: 'Doe mee',
   projectBackToOverview: 'Alle projecten',
 
   // Nieuws and Artikelen (ROADMAP 2.3), two rubrieken of one collection
