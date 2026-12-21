@@ -4,7 +4,7 @@ Register van verwerkingen van Stichting Samenleving en Zingeving, zoals artikel 
 het vraagt. Het beschrijft welke persoonsgegevens de stichting verwerkt, waarvoor, op
 welke grondslag, wie erbij kan, met wie ze gedeeld worden en hoe lang ze blijven.
 
-Bijgewerkt: 13 december 2026. Hoort bij privacyverklaring versie 1.5.
+Bijgewerkt: 21 december 2026. Hoort bij privacyverklaring versie 1.6.
 
 Dit bestand bevat geen persoonsgegevens, alleen soorten gegevens. Echte namen en
 adressen horen hier nooit in (CLAUDE.md, regel 2).
@@ -85,7 +85,8 @@ dagelijkse taak verwijdert of anonimiseert de rij op die datum.
 | Niet bewaard | Rekeningnummer: dat ziet alleen Mollie |
 | Grondslag | Uitvoering van de gift; wettelijke bewaarplicht voor de boeking |
 | Toegang | Alleen beheerders |
-| Bewaartermijn | Naam en e-mailadres tot 1 januari, 7 jaar na het jaar van de gift; daarna weggehaald. Bedrag, datum en kenmerk blijven voor de boekhouding |
+| Bewaartermijn | Betaalde gift: naam en e-mailadres tot 1 januari, 7 jaar na het jaar van de gift (art. 52 AWR); daarna weggehaald. Bedrag, datum en kenmerk blijven voor de boekhouding. Gestart maar nooit betaald (open, verlopen, geannuleerd, mislukt): 1 jaar na het starten, daarna het hele record verwijderd |
+| Anonieme gift | Naam en e-mailadres worden dan helemaal niet opgeslagen, ook niet bij ons in de administratie; het formulier zegt dat zo. Mollie houdt de betaalgegevens zelf bij |
 | In de code | `src/collections/Donations.ts` |
 
 ### 4. Doorlopende giften (machtigingen voor automatische incasso)
@@ -98,7 +99,7 @@ dagelijkse taak verwijdert of anonimiseert de rij op die datum.
 | Niet bewaard | Rekeningnummer en de machtiging zelf: die bewaart Mollie. Het BSN komt niet op de website, niet bij Mollie en niet in e-mail |
 | Grondslag | Uitvoering van de overeenkomst met de gever; wettelijke bewaarplicht voor de boekingen |
 | Toegang | Alleen beheerders |
-| Bewaartermijn | Naam en e-mailadres 14 maanden na de laatste afschrijving, daarna weggehaald (een onterechte afschrijving kan 13 maanden worden teruggevraagd). Bedragen en kenmerken 7 jaar |
+| Bewaartermijn | Naam en e-mailadres 14 maanden na de laatste afschrijving, daarna weggehaald (een onterechte afschrijving kan 13 maanden worden teruggevraagd). Bedragen en kenmerken 7 jaar. Een maandelijkse gift die op de website is aangevraagd maar nooit is gestart: naam en e-mailadres 1 jaar na de aanvraag weggehaald |
 | In de code | `src/collections/RecurringDonations.ts`, `src/lib/donations.ts` |
 
 ### 5. Periodieke gift: de papieren overeenkomst
@@ -119,10 +120,11 @@ dagelijkse taak verwijdert of anonimiseert de rij op die datum.
 | --- | --- |
 | Doel | Aanmelding beoordelen en contact opnemen |
 | Betrokkenen | Mensen die zich als vrijwilliger aanmelden |
-| Gegevens | Naam, e-mailadres, telefoonnummer, woonplaats, interesses, vaardigheden, taalniveau, beschikbaarheid, bericht, VOG-status (alleen dát en wanneer, geen kopie) |
+| Gegevens | Naam, e-mailadres, telefoonnummer, woonplaats, interesses, vaardigheden, taalniveau, beschikbaarheid, bericht, of de aanmelder toestemming gaf om een afgewezen aanmelding 1 jaar te bewaren, status, VOG-status (alleen dát en wanneer, geen kopie) |
+| Tussenstand | Tijdens de vier stappen staan de antwoorden in de key-value-opslag van de website, onder een willekeurig id in het cookie `samenzin-vrijwilliger-concept` (2 uur). Een niet afgemaakte aanmelding wordt door de dagelijkse taak weggehaald |
 | Grondslag | Toestemming; voorbereiding van de vrijwilligersovereenkomst |
 | Toegang | Beheerders en de commissie vrijwilligers |
-| Bewaartermijn | 6 maanden na binnenkomst, daarna automatisch verwijderd |
+| Bewaartermijn | Zonder besluit (ook Goedgekeurd: de vrijwilliger staat dan als lid geregistreerd, zie 8): 6 maanden na binnenkomst. Afgewezen: 4 weken na het besluit, of 1 jaar met toestemming van de aanmelder. Daarna automatisch verwijderd |
 | In de code | `src/collections/VolunteerApplications.ts` |
 
 ### 7. Accountaanvragen (Mijn SAMENZIN)

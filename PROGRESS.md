@@ -318,12 +318,12 @@ cron job at 04:00 UTC and by `pnpm prune:expired`.
 | Data | Promised | Implemented |
 |---|---|---|
 | Contact messages | handled, then at most 1 year, deleted automatically | `deleteAfter` on arrival |
-| Volunteer applications | — | 6 months from arrival |
+| Volunteer applications | 6 months undecided; afgewezen 4 weeks, or 1 year with consent (3.6, version 1.6) | `deleteAfter` 6 months from arrival; moved to 4 weeks (or 12 months if `keepForFuture`) when the status becomes afgewezen, back if that is undone. Abandoned form drafts in the KV store are cleared daily too |
 | Event registrations | "tot 1 jaar na de activiteit" (3.9) | deleted 12 months after the event ends, or starts if it has no end; read from the event, no `deleteAfter`. Course enrolments fall under the portal (3.10) and go with the member |
 | Membership applications | "na 6 maanden"; approved kept as proof (3.5, version 1.4) | 6 months unless approved; an approved one has no `deleteAfter` |
 | Members | "zolang uw account bestaat en daarna 2 jaar" | 2 years from `status: beeindigd`; deleting takes their hours, tasks, enrolments and registrations |
-| Donations | 7 years, a legal obligation | the donor's name and e-mail come off after the fiscal period; the amount, date and Mollie reference stay |
-| Recurring gifts (mandates) | "14 maanden na de laatste afschrijving" (3.3, version 1.3) | name and e-mail come off 14 months after the gift ends (unauthorised-debit claims run 13 months); Mollie's ids and the amounts stay. No IBAN is stored here |
+| Donations | 7 years, a legal obligation; a gift never paid 1 year (3.3, version 1.6) | paid: the donor's name and e-mail come off after the fiscal period; the amount, date and Mollie reference stay. Never paid: the whole row is deleted 1 year after it was started |
+| Recurring gifts (mandates) | "14 maanden na de laatste afschrijving" (3.3, version 1.3) | name and e-mail come off 14 months after the gift ends (unauthorised-debit claims run 13 months); Mollie's ids and the amounts stay. A monthly gift asked for on the site that never started: 1 year after the request. No IBAN is stored here |
 
 Two decisions inside that worth knowing:
 

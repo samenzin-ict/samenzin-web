@@ -31,6 +31,7 @@ import * as migration_20261021_170000_donation_fund_general from './20261021_170
 import * as migration_20261103_094150_recurring_donations from './20261103_094150_recurring_donations';
 import * as migration_20261118_210456_media_video_captions from './20261118_210456_media_video_captions';
 import * as migration_20261202_215208_anbi_trade_name_project_link from './20261202_215208_anbi_trade_name_project_link';
+import * as migration_20261221_144922_volunteer_keep_for_future from './20261221_144922_volunteer_keep_for_future';
 
 export const migrations = [
   {
@@ -196,6 +197,11 @@ export const migrations = [
   {
     up: migration_20261202_215208_anbi_trade_name_project_link.up,
     down: migration_20261202_215208_anbi_trade_name_project_link.down,
-    name: '20261202_215208_anbi_trade_name_project_link'
+    name: '20261202_215208_anbi_trade_name_project_link',
+  },
+  {
+    up: migration_20261221_144922_volunteer_keep_for_future.up,
+    down: migration_20261221_144922_volunteer_keep_for_future.down,
+    name: '20261221_144922_volunteer_keep_for_future'
   },
 ];

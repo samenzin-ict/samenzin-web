@@ -2,6 +2,7 @@ import type { CollectionConfig, FieldAccess } from 'payload'
 import { APIError } from 'payload'
 
 import { isAdmin } from '@/access'
+import { INTENT_RETENTION_MONTHS } from '@/collections/Donations'
 import {
   MAX_RECURRING_AMOUNT,
   RECURRING_RETENTION_MONTHS,
@@ -101,11 +102,24 @@ export const RecurringDonations: CollectionConfig = {
             throw new APIError('Naam en e-mailadres zijn verplicht.', 400, undefined, true)
           }
           next.accessKey = next.accessKey ?? newAccessKey()
+          /*
+           * A monthly gift started on the website is an intention until its
+           * first payment arrives. One that never gets there is cleared after
+           * INTENT_RETENTION_MONTHS, like a one-off gift that was never paid
+           * (ICT 7). A periodic gift is created by hand from a paper agreement
+           * and is not on this clock.
+           */
+          if (next.kind === 'monthly') {
+            next.deleteAfter = `${addMonths(todayInAmsterdam(), INTENT_RETENTION_MONTHS)}T00:00:00.000Z`
+          }
           return next
         }
 
         const from = originalDoc?.status as string | undefined
         const to = (next.status as string | undefined) ?? from
+
+        // Running now: no end date until it stops (see 'stopped' below).
+        if (to === 'active' && from !== 'active') next.deleteAfter = null
 
         if (!from || to === from || context.system) return next
 
@@ -385,7 +399,7 @@ export const RecurringDonations: CollectionConfig = {
         position: 'sidebar',
         readOnly: true,
         date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMMM yyyy' },
-        description: `Automatisch: ${RECURRING_RETENTION_MONTHS} maanden na de laatste incasso. Daarna worden naam en e-mailadres weggehaald.`,
+        description: `Automatisch: ${RECURRING_RETENTION_MONTHS} maanden na de laatste incasso. Een maandelijkse gift die nooit is gestart: ${INTENT_RETENTION_MONTHS} maanden na de aanmelding. Daarna worden naam en e-mailadres weggehaald.`,
       },
     },
   ],

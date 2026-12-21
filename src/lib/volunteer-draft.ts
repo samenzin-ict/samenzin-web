@@ -22,6 +22,7 @@ import type { Payload } from 'payload'
  */
 
 const COOKIE = 'samenzin-vrijwilliger-concept'
+// The daily retention job clears expired drafts by this prefix (src/lib/retention.ts).
 const KEY_PREFIX = 'volunteer-draft:'
 
 /** Long enough to fill in four steps, short enough not to linger. */

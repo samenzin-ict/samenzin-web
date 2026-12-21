@@ -236,8 +236,10 @@ export const nl = {
   volunteerErrorGeneric: 'Uw aanmelding kon niet worden verstuurd. Probeer het later opnieuw.',
   volunteerErrorTooMany:
     'U heeft kort achter elkaar meerdere aanmeldingen verstuurd. Wacht een paar minuten en probeer het opnieuw.',
+  volunteerKeepForFutureLabel:
+    'Als het nu niet past, mogen jullie mijn aanmelding een jaar bewaren en mij in die tijd benaderen voor ander vrijwilligerswerk.',
   volunteerPrivacyNotice:
-    'Wij gebruiken uw gegevens alleen om contact met u op te nemen over vrijwilligerswerk, en bewaren ze niet langer dan zes maanden. Lees hoe wij met uw gegevens omgaan in onze',
+    'Wij gebruiken uw gegevens alleen om contact met u op te nemen over vrijwilligerswerk. Zonder besluit bewaren wij ze zes maanden; wijzen wij uw aanmelding af, dan verwijderen wij ze na vier weken, of na een jaar als u daar hierboven toestemming voor geeft. Lees hoe wij met uw gegevens omgaan in onze',
   volunteerPrivacyLink: 'privacyverklaring',
   volunteerRequired: 'verplicht',
 
