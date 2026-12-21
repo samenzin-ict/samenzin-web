@@ -202,7 +202,25 @@ database stopped, which is the situation in GitHub Actions.
 
 ## In progress
 
-- **House style applied, on `dev` locally, not pushed.** The media commission's identity
+- [x] **Session 2026-12-21, all live on production.** Footer without "Visie" (removed
+      on local, dev and production by `pnpm apply:menu-and-homepage`). Every project page
+      has two quick buttons: Word vrijwilliger (`/vrijwilligers`) and Doe mee (`/contact`).
+      **ICT 7:** a gift that was started and never paid is deleted 1 year after it was
+      started; a monthly gift that never started loses name and e-mail after 1 year; a
+      rejected volunteer application goes 4 weeks after the decision, or 1 year if the
+      applicant ticked the new box on the last form step; abandoned form drafts in the KV
+      store are now cleared daily (they used to stay forever). The anonymous-gift box was
+      left as it is: no name is stored at all, which the form already says.
+      Privacyverklaring 1.6 is loaded on dev and production, and the register follows it.
+      **ICT 1:** the deletion was already built (`/api/cron/prune`, 04:00 UTC). Test row 8
+      in production `contact-submissions` (fake address `ict1-retentietest@example.invalid`,
+      `deleteAfter` 2025-01-01) was put there on 2026-12-21. Check it is gone after the
+      next run with `MODE=check bash scripts/load.sh _ict1-test.ts production` (untracked
+      script), then delete the script. **ICT 8:** `docs/tweestapsverificatie.md` is the
+      one-pager for the board. Production `/admin` has exactly one account, the shared
+      admin@ one: personal accounts are still to be made. The 2FA on the external accounts
+      is for the board to switch on.
+- **House style applied** (merged to main as `da9145b`; this note predates the merge). The media commission's identity
   (`docs/SamenZin_Visual_Identity_Guidelines.pdf`, `docs/Logo/`) replaced the mockup
   palette and type: navy, ochre, terracotta and white; Nunito Sans for Avenir; the real
   logo in the header, footer, Mijn omgeving and admin panel; favicons; the project banner
