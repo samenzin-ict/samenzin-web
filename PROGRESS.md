@@ -212,11 +212,9 @@ database stopped, which is the situation in GitHub Actions.
       store are now cleared daily (they used to stay forever). The anonymous-gift box was
       left as it is: no name is stored at all, which the form already says.
       Privacyverklaring 1.6 is loaded on dev and production, and the register follows it.
-      **ICT 1:** the deletion was already built (`/api/cron/prune`, 04:00 UTC). Test row 8
-      in production `contact-submissions` (fake address `ict1-retentietest@example.invalid`,
-      `deleteAfter` 2025-01-01) was put there on 2026-12-21. Check it is gone after the
-      next run with `MODE=check bash scripts/load.sh _ict1-test.ts production` (untracked
-      script), then delete the script. **ICT 8:** `docs/tweestapsverificatie.md` is the
+      **ICT 1:** the deletion was already built (`/api/cron/prune`, 04:00 UTC). Proven on
+      production: test row 8 in `contact-submissions` (fake address, `deleteAfter`
+      2025-01-01) was created 2026-12-21 and was gone on 2026-12-22 after the nightly run. **ICT 8:** `docs/tweestapsverificatie.md` is the
       one-pager for the board. Production `/admin` has exactly one account, the shared
       admin@ one: personal accounts are still to be made. The 2FA on the external accounts
       is for the board to switch on.
