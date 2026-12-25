@@ -202,6 +202,12 @@ database stopped, which is the situation in GitHub Actions.
 
 ## In progress
 
+- [ ] **LMS on Moodle, branch `feat/lms-moodle`.** Phase 0 (local trial) is done: Moodle 5.3
+      LTS works with SSO, quizzes, H5P, attendance, certificates and Mollie. Not merged, and
+      no site code has changed. Design, plan and findings are in `docs/superpowers/`.
+      **Next:** phase 1, the server. It waits on the maintainer for the VPS provider and
+      budget, the subdomain, and a second person with server access. Paid courses wait on a
+      safety net for the payment plugin, see the findings.
 - [x] **Session 2026-12-21, all live on production.** Footer without "Visie" (removed
       on local, dev and production by `pnpm apply:menu-and-homepage`). Every project page
       has two quick buttons: Word vrijwilliger (`/vrijwilligers`) and Doe mee (`/contact`).
@@ -489,6 +495,7 @@ significant, write a proper ADR in the `samenzin-ict` repository and link it her
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-25 | Courses move to a separate Moodle on our own VPS, not into Payload | The maintainer's choice. Quizzes, groups, outside students and paid courses are ready-made there. The price is a second system to run, so it needs two people with access. See `docs/superpowers/specs/2026-12-25-lms-moodle-design.md`. |
 | 2026-10-22 | The media commission's house style replaces the mockups' colours and type | It is the foundation's actual identity. The mockups keep authority over layout and components only; `docs/design/README.md` says which source decides what. |
 | 2026-10-22 | Nunito Sans instead of Avenir | Avenir needs a paid web licence. Nunito Sans is open, geometric and close in feel. One family for headings and body, as the guidelines ask. |
 | 2026-10-22 | Text on terracotta and terracotta text use `#B4472A`, not the base `#CC552F` | The base is 3.9:1 on crème and 4.3:1 on white, short of AA for body text. The base stays for the focus ring, which only needs 3:1, and for decoration. |
