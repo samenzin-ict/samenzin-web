@@ -1,6 +1,20 @@
 <!-- Approved by the maintainer on 25 December 2026. Written in Turkish because it was agreed in that language. -->
 # LMS planı: Moodle + site entegrasyonu
 
+> **Değişiklik, 26 Aralık 2026 (bakımcının kararı).** Öncelik siteyi bozmamak: Moodle ayrı bir
+> uygulama, ayrı repo, ayrı subdomain ve ayrı deploy. Moodle hiç kurulmasa veya çökse de site
+> aynı şekilde çalışır. Bu bölüm, aşağıda çeliştiği her yerin önüne geçer:
+>
+> - Kurulum dosyaları bu repoda değil, ayrı Moodle reposunda durur (`infra/moodle/` yok).
+> - `moodleCourseId` alanı ve migration yok. Mevcut `Aanmeldlink` (`registrationUrl`) Moodle
+>   kursunu gösterir. `src/lib/moodle.ts` bu adresin bizim Moodle'a ait olduğunu denetler.
+> - Üye girişi, `Members`, `CourseEnrolments` ve `EnrolPanel` değişmez. Aşama 5'teki "kaydı
+>   kapat" adımı yapılmaz; Aanmeldlink'i olmayan kurs eskisi gibi sitede kayıt alır.
+> - `Members.beforeDelete` Moodle'a bağlanmaz: Moodle kapalıyken üye silinemez olurdu.
+>   **Yayından önce karar gerekir:** silinen üyenin Moodle hesabını kim, nasıl silecek?
+> - Giriş butonunda `checkRateLimit` yok: yalnızca oturumu açık üye kullanabilir ve saatlik
+>   sınır normal kullanımı engellerdi.
+
 ## Context
 
 Vakıf, içerik yüklenebilen, öğrencilerin kaydolup ders takip edebildiği bir öğrenme platformu istiyor. Sitede bugün yalnızca dış kabuk var: katalog (`/cursussen`), üye kaydı, elle girilen ilerleme ve sertifika. Ders içeriği, öğretmen rolü, test ve ödeme yok.

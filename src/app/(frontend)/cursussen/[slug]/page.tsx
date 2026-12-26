@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { openLearningEnvironment } from '@/app/(portal)/mijn/(beveiligd)/cursussen/actions'
 import { RichTextContent } from '@/components/RichTextContent'
 import { Container } from '@/components/layout/Container'
 import { LEVEL_LABELS } from '@/components/courses/CourseCard'
@@ -14,6 +15,7 @@ import { getMessages } from '@/i18n'
 import { formatLongDate } from '@/lib/dates'
 import { getCourseEnrolment } from '@/lib/enrolment'
 import { getMember } from '@/lib/member-auth'
+import { isMoodleUrl } from '@/lib/moodle'
 import { getCourseBySlug, getPayloadClient, getSiteSettings } from '@/lib/payload'
 import type { Media } from '@/payload-types'
 
@@ -128,8 +130,18 @@ export default async function CoursePage({ params }: Params) {
               An external aanmeldlink wins when the editor has set one: that is
               them saying enrolment happens somewhere else, often because the
               course is open to people who are not members.
+
+              When that link leads to our own Moodle, a signed-in member goes
+              through the sign-in action so they need no second password.
             */}
-            {course.registrationUrl ? (
+            {member && isMoodleUrl(course.registrationUrl) ? (
+              <form action={openLearningEnvironment}>
+                <input type="hidden" name="course" value={course.slug} />
+                <Button type="submit" variant="cta" className="w-full">
+                  {messages.coursesOpenLearning}
+                </Button>
+              </form>
+            ) : course.registrationUrl ? (
               <Button asChild variant="cta" className="w-full">
                 <Link href={course.registrationUrl}>{messages.coursesRegister}</Link>
               </Button>

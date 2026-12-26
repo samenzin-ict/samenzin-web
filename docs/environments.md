@@ -399,6 +399,12 @@ the link can open them; the preview holds only test data.
 Set `NEXT_PUBLIC_SERVER_URL` on Preview only if you have given the preview a
 stable alias and want links to use it.
 
+**The learning environment.** Moodle is a separate application on its own subdomain. Two
+variables connect it: `MOODLE_URL` and `MOODLE_TOKEN` (secret, server only). Leave either
+one empty, in any environment, and the site shows nothing of it. To connect a course, put
+its Moodle address in the course's Aanmeldlink. Never give a Moodle administrator an
+`idnumber`: that field is what the sign-in link looks for.
+
 **Mollie on the Preview.** Mollie's callback has to reach the preview without a
 login. Vercel's *Protection Bypass for Automation* would let it through (the code
 adds `VERCEL_AUTOMATION_BYPASS_SECRET` to the webhook URL when present), but it is

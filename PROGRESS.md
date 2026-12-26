@@ -202,12 +202,17 @@ database stopped, which is the situation in GitHub Actions.
 
 ## In progress
 
-- [ ] **LMS on Moodle, branch `feat/lms-moodle`.** Phase 0 (local trial) is done: Moodle 5.3
-      LTS works with SSO, quizzes, H5P, attendance, certificates and Mollie. Not merged, and
-      no site code has changed. Design, plan and findings are in `docs/superpowers/`.
-      **Next:** phase 1, the server. It waits on the maintainer for the VPS provider and
-      budget, the subdomain, and a second person with server access. Paid courses wait on a
-      safety net for the payment plugin, see the findings.
+- [ ] **LMS on Moodle, branch `feat/lms-moodle`, not merged.** The site side is built and
+      deliberately small: `src/lib/moodle.ts`, one server action, a button on
+      `/mijn/cursussen` and one on a course whose Aanmeldlink points into our Moodle. No
+      migration, and the member login is untouched. Without `MOODLE_URL` and `MOODLE_TOKEN`
+      the site shows none of it; with Moodle down only the button fails, with a message.
+      Checked against a production build in all three states. Moodle itself lives in its own
+      repository, for now only on the maintainer's machine (`samenzin-moodle-local`).
+      Design and findings: `docs/superpowers/`.
+      **Before it goes live:** a server (provider, budget, subdomain, second person), a rule
+      for removing the Moodle account of a deleted member, the processing register and
+      privacyverklaring, and a safety net for the payment plugin before any paid course.
 - [x] **Session 2026-12-21, all live on production.** Footer without "Visie" (removed
       on local, dev and production by `pnpm apply:menu-and-homepage`). Every project page
       has two quick buttons: Word vrijwilliger (`/vrijwilligers`) and Doe mee (`/contact`).

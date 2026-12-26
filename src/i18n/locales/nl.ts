@@ -315,6 +315,7 @@ export const nl = {
   coursesContributionSuffix: 'per cursusdeel',
   coursesContributionPending: 'Bijdrage wordt aangekondigd',
   coursesRegister: 'Aanmelden',
+  coursesOpenLearning: 'Naar de cursus',
   // Inschrijven voor een cursus, voor leden. ROADMAP 3.4.
   coursesEnrol: 'Inschrijven',
   coursesEnrolling: 'Bezig met inschrijven\u2026',
@@ -505,6 +506,11 @@ export const nl = {
   portalCoursesTitle: 'Mijn cursussen',
   portalCoursesEmpty: 'U volgt op dit moment geen cursussen.',
   portalCoursesProgress: 'Voortgang',
+  portalLearningBody:
+    'Online lessen, toetsen en certificaten vindt u in onze leeromgeving. U bent daar meteen ingelogd.',
+  portalLearningOpen: 'Naar de leeromgeving',
+  portalLearningError:
+    'De leeromgeving kon niet worden geopend. Probeer het later opnieuw of neem contact met ons op.',
   portalEventsTitle: 'Mijn evenementen',
   portalEventsEmpty: 'U bent op dit moment voor geen enkel evenement aangemeld.',
   portalEventsAttended: 'Aanwezig geweest',
