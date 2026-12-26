@@ -402,7 +402,8 @@ stable alias and want links to use it.
 **The learning environment.** Moodle is a separate application on its own subdomain. Two
 variables connect it: `MOODLE_URL` and `MOODLE_TOKEN` (secret, server only). Leave either
 one empty, in any environment, and the site shows nothing of it. To connect a course, put
-its Moodle address in the course's Aanmeldlink. Never give a Moodle administrator an
+its Moodle address (`…/course/view.php?id=…`) in the course's Aanmeldlink. The token can
+enrol students in any Moodle course, so treat it like a password. Never give a Moodle administrator an
 `idnumber`: that field is what the sign-in link looks for.
 
 **Mollie on the Preview.** Mollie's callback has to reach the preview without a

@@ -509,6 +509,8 @@ export const nl = {
   portalLearningBody:
     'Online lessen, toetsen en certificaten vindt u in onze leeromgeving. U bent daar meteen ingelogd.',
   portalLearningOpen: 'Naar de leeromgeving',
+  portalLearningUnavailable:
+    'De leeromgeving is nu niet bereikbaar. Mogelijk ontbreken er cursussen of is de voortgang niet actueel.',
   portalLearningError:
     'De leeromgeving kon niet worden geopend. Probeer het later opnieuw of neem contact met ons op.',
   portalEventsTitle: 'Mijn evenementen',

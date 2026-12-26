@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { CourseProgressList } from '@/components/portal/CourseProgressList'
+import { MemberCourses } from '@/components/portal/MemberCourses'
 import { StatCards } from '@/components/portal/StatCards'
 import { TaskList } from '@/components/portal/TaskList'
 import { COMMISSION_OPTIONS } from '@/fields/commissions'
@@ -77,7 +77,7 @@ export default async function PortalHomePage() {
 
       <section className="space-y-4">
         <h2 className="font-heading text-2xl">{messages.portalCoursesTitle}</h2>
-        <CourseProgressList messages={messages} enrolments={enrolments} />
+        <MemberCourses messages={messages} member={member} enrolments={enrolments} />
       </section>
     </>
   )

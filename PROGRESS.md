@@ -202,12 +202,16 @@ database stopped, which is the situation in GitHub Actions.
 
 ## In progress
 
-- [ ] **LMS on Moodle, branch `feat/lms-moodle`, not merged.** The site side is built and
-      deliberately small: `src/lib/moodle.ts`, one server action, a button on
-      `/mijn/cursussen` and one on a course whose Aanmeldlink points into our Moodle. No
-      migration, and the member login is untouched. Without `MOODLE_URL` and `MOODLE_TOKEN`
-      the site shows none of it; with Moodle down only the button fails, with a message.
-      Checked against a production build in all three states. Moodle itself lives in its own
+- [ ] **LMS on Moodle, branch `feat/lms-moodle`, not merged.** The site side is built, without
+      a migration and without touching the member login. A course is connected by putting its
+      Moodle address in the Aanmeldlink. Then enrolling or withdrawing on the site does the
+      same in Moodle, and "Mijn cursussen" shows the courses and progress from both. Older
+      site enrolments are passed on when the member opens the learning environment. Paid or
+      key-protected courses are never enrolled from the site. Without `MOODLE_URL` and
+      `MOODLE_TOKEN` none of it shows; with Moodle down, pages show the site's own list after
+      at most a few seconds and enrolling in a connected course gives an error.
+      Not connected: a site certificate still needs 100% on the site's own enrolment, so for
+      Moodle courses the certificate is the one in Moodle. Moodle itself lives in its own
       repository, for now only on the maintainer's machine (`samenzin-moodle-local`).
       Design and findings: `docs/superpowers/`.
       **Before it goes live:** a server (provider, budget, subdomain, second person), a rule

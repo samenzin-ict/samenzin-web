@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation'
 import { getMessages } from '@/i18n'
 import { getCourseEnrolment } from '@/lib/enrolment'
 import { getMember } from '@/lib/member-auth'
+import { enrolInMoodle, getMoodleCourseId, withdrawFromMoodle } from '@/lib/moodle'
 import { getPayloadClient } from '@/lib/payload'
 
 export type EnrolmentFormState = {
@@ -56,6 +57,21 @@ export async function enrolInCourse(
 
     if (existing) return { status: 'enrolled' }
 
+    // A course that lives in Moodle: there first. It refuses a course that has
+    // to be paid for, and then the site must not say "enrolled" either.
+    const course = await payload.findByID({
+      collection: 'courses',
+      id: courseId,
+      depth: 0,
+      overrideAccess: false,
+      user: member,
+    })
+    const moodleCourseId = getMoodleCourseId(course.registrationUrl)
+
+    if (moodleCourseId && !(await enrolInMoodle(member, moodleCourseId))) {
+      return { status: 'error', error: messages.coursesEnrolError }
+    }
+
     await payload.create({
       collection: 'course-enrolments',
       overrideAccess: false,
@@ -100,6 +116,26 @@ export async function withdrawFromCourse(
   const payload = await getPayloadClient()
 
   try {
+    // Read as the member, so this only ever finds their own enrolment.
+    const enrolment = await payload.findByID({
+      collection: 'course-enrolments',
+      id: enrolmentId,
+      depth: 1,
+      overrideAccess: false,
+      user: member,
+    })
+    const moodleCourseId =
+      typeof enrolment.course === 'object'
+        ? getMoodleCourseId(enrolment.course.registrationUrl)
+        : null
+
+    if (
+      moodleCourseId &&
+      (enrolment.progress || !(await withdrawFromMoodle(member, moodleCourseId)))
+    ) {
+      return { status: 'error', error: messages.coursesWithdrawError }
+    }
+
     await payload.delete({
       collection: 'course-enrolments',
       id: enrolmentId,

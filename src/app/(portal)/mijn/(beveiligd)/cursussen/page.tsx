@@ -1,15 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { CourseProgressList } from '@/components/portal/CourseProgressList'
-import { Button } from '@/components/ui/button'
+import { OpenMoodleButton } from '@/components/courses/OpenMoodleButton'
+import { MemberCourses } from '@/components/portal/MemberCourses'
 import { getMessages } from '@/i18n'
 import { getEnrolments } from '@/lib/portal'
 import { requireMember } from '@/lib/member-auth'
 import { isMoodleEnabled } from '@/lib/moodle'
 import { getPayloadClient } from '@/lib/payload'
-
-import { openLearningEnvironment } from './actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,15 +40,11 @@ export default async function PortalCoursesPage({
               {messages.portalLearningError}
             </p>
           ) : null}
-          <form action={openLearningEnvironment}>
-            <Button type="submit" variant="cta">
-              {messages.portalLearningOpen}
-            </Button>
-          </form>
+          <OpenMoodleButton label={messages.portalLearningOpen} />
         </div>
       ) : null}
 
-      <CourseProgressList messages={messages} enrolments={enrolments} />
+      <MemberCourses messages={messages} member={member} enrolments={enrolments} />
 
       <p>
         <Link

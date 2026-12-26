@@ -8,6 +8,10 @@
 > - Kurulum dosyaları bu repoda değil, ayrı Moodle reposunda durur (`infra/moodle/` yok).
 > - `moodleCourseId` alanı ve migration yok. Mevcut `Aanmeldlink` (`registrationUrl`) Moodle
 >   kursunu gösterir. `src/lib/moodle.ts` bu adresin bizim Moodle'a ait olduğunu denetler.
+> - **Kayıtlar iki yönde bağlı (26 Aralık, bakımcının geri bildirimi).** Aanmeldlink'i Moodle
+>   kursuna giden bir kursta siteden kayıt iki tarafa da yazılır; Moodle'dan yapılan kayıt ve
+>   ilerleme sitede canlı okunur, kopyalanmaz. Yalnızca serbest kayda açık kurslar siteden
+>   kaydedilir; ücretli veya şifreli kurs üyeyi Moodle'a gönderir.
 > - Üye girişi, `Members`, `CourseEnrolments` ve `EnrolPanel` değişmez. Aşama 5'teki "kaydı
 >   kapat" adımı yapılmaz; Aanmeldlink'i olmayan kurs eskisi gibi sitede kayıt alır.
 > - `Members.beforeDelete` Moodle'a bağlanmaz: Moodle kapalıyken üye silinemez olurdu.
