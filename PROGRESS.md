@@ -202,7 +202,7 @@ database stopped, which is the situation in GitHub Actions.
 
 ## In progress
 
-- [ ] **LMS on Moodle, branch `feat/lms-moodle`, not merged.** The site side is built, without
+- [ ] **LMS on Moodle, merged to `dev` on 2026-12-26, not on `main`.** The site side is built, without
       a migration and without touching the member login. A course is connected by putting its
       Moodle address in the Aanmeldlink. Then enrolling or withdrawing on the site does the
       same in Moodle, and "Mijn cursussen" shows the courses and progress from both. Older
@@ -214,9 +214,9 @@ database stopped, which is the situation in GitHub Actions.
       Moodle courses the certificate is the one in Moodle. Moodle itself lives in its own
       repository, for now only on the maintainer's machine (`samenzin-moodle-local`).
       Design and findings: `docs/superpowers/`.
-      **Before it goes live:** a server (provider, budget, subdomain, second person), a rule
-      for removing the Moodle account of a deleted member, the processing register and
-      privacyverklaring, and a safety net for the payment plugin before any paid course.
+      **Before it goes live:** a server (provider, budget, subdomain, second person), the
+      processing register and privacyverklaring, and a safety net for the payment plugin
+      before any paid course.
 - [x] **Session 2026-12-21, all live on production.** Footer without "Visie" (removed
       on local, dev and production by `pnpm apply:menu-and-homepage`). Every project page
       has two quick buttons: Word vrijwilliger (`/vrijwilligers`) and Doe mee (`/contact`).
@@ -504,6 +504,7 @@ significant, write a proper ADR in the `samenzin-ict` repository and link it her
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-26 | The ICT officer removes a deleted member's Moodle account by hand | The site does not call Moodle when a member is deleted, so a Moodle outage can never block a deletion. Mind that the nightly clear-out deletes members two years after their membership ended and logs only a count, so nobody is told whose Moodle account is due. Compare Moodle's `member-<id>` numbers with the member list periodically. |
 | 2026-12-25 | Courses move to a separate Moodle on our own VPS, not into Payload | The maintainer's choice. Quizzes, groups, outside students and paid courses are ready-made there. The price is a second system to run, so it needs two people with access. See `docs/superpowers/specs/2026-12-25-lms-moodle-design.md`. |
 | 2026-10-22 | The media commission's house style replaces the mockups' colours and type | It is the foundation's actual identity. The mockups keep authority over layout and components only; `docs/design/README.md` says which source decides what. |
 | 2026-10-22 | Nunito Sans instead of Avenir | Avenir needs a paid web licence. Nunito Sans is open, geometric and close in feel. One family for headings and body, as the guidelines ask. |
