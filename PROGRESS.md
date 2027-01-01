@@ -298,14 +298,12 @@ database stopped, which is the situation in GitHub Actions.
    built and tested, and nothing is sent until `SMTP_HOST` is set. See `.env.example`; for
    Google Workspace it is `smtp.gmail.com`, port 587, and an app password. Until then an
    approved member still never hears that their account exists.
-2. **Set `CRON_SECRET` in Vercel (Production), then redeploy.** The daily clear-out
-   returns 503 without it.
-3. Replace the demo values in Instellingen on production with the real address, telephone
+2. Replace the demo values in Instellingen on production with the real address, telephone
    number and e-mail. The privacyverklaring already gives `info@samenzin.org`, so the two
    disagree until this is done.
-4. Set `PREVIEW_SECRET` in Vercel for Production and Preview, then redeploy
-5. Decide the backup arrangement for Neon, see below
-6. Lighthouse pass on mobile once there is real content to measure
+3. Set `PREVIEW_SECRET` in Vercel for Production and Preview, then redeploy
+4. Decide the backup arrangement for Neon, see below
+5. Lighthouse pass on mobile once there is real content to measure
 
 ## Blocked, needs the maintainer
 
@@ -321,10 +319,9 @@ database stopped, which is the situation in GitHub Actions.
       record is protected from the seed.
 - [x] **The privacyverklaring and the cookiebeleid are published**, with the real texts,
       and the footer links to both. The placeholder is gone from the live site.
-- [ ] **Set `CRON_SECRET` in Vercel (Production), then redeploy.** The daily clear-out at
-      /api/cron/prune returns 503 until it is set, and nothing is deleted. Any random
-      string of 16 characters or more. Verified live: 503 now, 401 for a wrong secret,
-      200 for the right one.
+- [x] **`CRON_SECRET` is set in Vercel (Production).** The daily clear-out at
+      /api/cron/prune refuses to run without it, and the nightly run of 22 December 2026
+      deleted the test row (see ICT 1 above).
 - [ ] **Set the SMTP variables in Vercel (Production and Preview), then redeploy.** This is
       the one that matters most: everything that sends mail is built and tested, and
       nothing is sent until `SMTP_HOST` is set. Until then an approved member still never
