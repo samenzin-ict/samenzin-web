@@ -102,8 +102,9 @@ Two standing cautions:
   a local command at a hosted database without `NODE_ENV=production`, or Payload pushes
   your local schema into it instead of migrating. Use `pnpm migrate:dev` and
   `pnpm migrate:prod`, which set it for you.
-- **Update `PROGRESS.md` at the end of every session.** The next session starts by reading
-  it. Write what was finished, what is half-done, and what the next person should pick up.
+- **Keep `PROGRESS.md` current without being asked.** Read its current state and "Next up"
+  before starting work. Update it in the same commit as the change it describes: what was
+  finished, what is half-done, and what the next person should pick up.
 - **Ask before**: adding a dependency that overlaps with something already present,
   changing the content model in a way that would drop existing data, introducing a second
   service to the deployment, or anything touching payments or personal data.
