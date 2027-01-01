@@ -1,7 +1,7 @@
 # Progress
 
-Working memory across sessions. Update this at the end of every session, before the last
-commit. The next session starts by reading it.
+Working memory across sessions. Update this in the same commit as the change it
+describes. Every session starts by reading it.
 
 Keep it short. This is a status board, not a diary.
 
